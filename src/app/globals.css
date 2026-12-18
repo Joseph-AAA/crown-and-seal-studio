@@ -23,10 +23,10 @@
   --color-whatsapp-deep: #1b8c4b;
   --color-footer: #3a2a31;
 
-  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  /* Noto Myanmar after each Latin font: Burmese letters fall through to it. */
+  --font-display: var(--font-cormorant), var(--font-noto-myanmar), "Times New Roman", serif;
   --font-script: var(--font-pinyon), cursive;
-  --font-sans: var(--font-jost), system-ui, sans-serif;
-  --font-myanmar: var(--font-noto-myanmar), sans-serif;
+  --font-sans: var(--font-jost), var(--font-noto-myanmar), system-ui, sans-serif;
 }
 
 html {
@@ -46,8 +46,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Burmese text anywhere on the page */
-:lang(my) { font-family: var(--font-myanmar); line-height: 1.6; }
+/* Burmese: tall letters need more line height than the Latin design allows. */
+[lang="my"] { line-height: 1.75; }
+[lang="my"] :is(h1, h2, h3, summary) { line-height: 1.5; }
+/* Burmese lines break between syllables; balancing keeps a heading from ending on one lone syllable. */
+[lang="my"] :is(h1, h2, h3) { text-wrap: balance; }
+/* Wide letter-spacing is for Latin capitals; it pulls Burmese letters apart. */
+[lang="my"] :is(.eyebrow, .tracked) { letter-spacing: 0.02em; text-transform: none; font-size: 0.85rem; }
 
 .card {
   background: #fff;

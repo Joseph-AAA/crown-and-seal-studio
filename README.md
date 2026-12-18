@@ -11,7 +11,8 @@ npm run dev        # http://localhost:3000
 
 ## Where to change things
 
-- **All wording, prices, add-ons, FAQ, contact number** → `src/data/studio.ts`
+- **All wording (English + Burmese)** → `src/data/content.ts` (English page `/`, Burmese page `/my`)
+- **Prices, contact number, colour themes, demo** → `src/data/studio.ts`
   The phone number is never shown on the page; buttons only link to WhatsApp / call.
 - **Design previews per package** (later) → add entries to each package's `designs` list in the same file.
 - **Demo screenshots** → `npm run generate:shots` (re-captures the live S&N site), `npm run generate:qr`.

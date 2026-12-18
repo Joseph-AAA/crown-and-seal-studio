@@ -1,18 +1,19 @@
-import { features, reasons } from "@/data/studio";
+import type { Content } from "@/data/content";
+import { featureIcons, reasonIcons, sectionIds } from "@/data/studio";
 import { Icon } from "./Icons";
 import { SectionHeading } from "./SectionHeading";
 
-export function Reasons() {
+export function Reasons({ c }: { c: Content }) {
   return (
     <section className="px-5 py-20 sm:px-8 sm:py-24">
-      <SectionHeading eyebrow="Why a wedding website" title="More than a card on WhatsApp" divider />
+      <SectionHeading eyebrow={c.reasons.eyebrow} title={c.reasons.title} divider />
       <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {reasons.map((r) => (
+        {c.reasons.items.map((r, i) => (
           <article key={r.title} className="card p-6">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gold-pale text-gold-deep">
-              <Icon name={r.icon} />
+              <Icon name={reasonIcons[i]} />
             </span>
-            <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-ink">{r.title}</h3>
+            <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-ink [[lang=my]_&]:text-[1.25rem]">{r.title}</h3>
             <p className="mt-2 text-[14.5px] leading-relaxed text-ink-soft">{r.text}</p>
           </article>
         ))}
@@ -21,15 +22,15 @@ export function Reasons() {
   );
 }
 
-export function Features() {
+export function Features({ c }: { c: Content }) {
   return (
-    <section id="features" className="bg-blush px-5 py-20 sm:px-8 sm:py-24">
-      <SectionHeading eyebrow="Everything included" title="Made for your wedding day" />
+    <section id={sectionIds.features} className="bg-blush px-5 py-20 sm:px-8 sm:py-24">
+      <SectionHeading eyebrow={c.features.eyebrow} title={c.features.title} />
       <ul className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map((f) => (
+        {c.features.items.map((f, i) => (
           <li key={f.title} className="flex gap-4 rounded-2xl border border-line bg-cream p-5">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f6e6dc] text-gold-deep">
-              <Icon name={f.icon} className="h-4.5 w-4.5" />
+              <Icon name={featureIcons[i]} className="h-4.5 w-4.5" />
             </span>
             <span>
               <span className="block font-medium text-ink">{f.title}</span>

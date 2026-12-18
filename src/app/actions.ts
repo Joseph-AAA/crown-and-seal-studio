@@ -5,7 +5,8 @@ import { languages, packages } from "@/data/studio";
 
 export type EnquiryState =
   | { status: "idle" }
-  | { status: "invalid"; errors: Partial<Record<"names" | "phone" | "weddingDate" | "message", string>> }
+  /** Which fields need fixing; the form shows the message in the page's language. */
+  | { status: "invalid"; errors: Partial<Record<"names" | "phone" | "weddingDate", true>> }
   /** Saved, or could not be saved (then the form offers WhatsApp instead). */
   | { status: "sent" | "failed" };
 
@@ -35,9 +36,9 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   const message = text(form, "message", 1500);
 
   const errors: Extract<EnquiryState, { status: "invalid" }>["errors"] = {};
-  if (names.length < 2) errors.names = "Please write your names.";
-  if (!/^\+?\d{9,15}$/.test(phone)) errors.phone = "Please enter a phone number we can WhatsApp, e.g. 012-345 6789.";
-  if (weddingDate && !/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) errors.weddingDate = "Please pick a date.";
+  if (names.length < 2) errors.names = true;
+  if (!/^\+?\d{9,15}$/.test(phone)) errors.phone = true;
+  if (weddingDate && !/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) errors.weddingDate = true;
   if (Object.keys(errors).length) return { status: "invalid", errors };
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

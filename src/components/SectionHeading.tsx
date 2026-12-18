@@ -14,7 +14,7 @@ export function SectionHeading({
   return (
     <div className="mx-auto max-w-2xl text-center">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-[2.3rem] leading-tight text-ink sm:text-5xl">{title}</h2>
+      <h2 className="mt-3 font-display text-[2.3rem] leading-tight text-ink sm:text-5xl [[lang=my]_&]:text-[1.75rem] sm:[[lang=my]_&]:text-[2.4rem]">{title}</h2>
       {divider && (
         <div className="mt-5 flex items-center justify-center gap-3 text-gold" aria-hidden="true">
           <span className="h-px w-14 bg-gold/60" />

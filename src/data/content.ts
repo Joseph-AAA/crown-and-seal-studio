@@ -1,0 +1,450 @@
+/**
+ * Everything the studio page says, in English (/) and Burmese (/my).
+ * Both languages must have the same shape (TypeScript checks this).
+ * Brand names (Crown & Seal Studio, package names, theme names) stay in English.
+ * `{name}`-style placeholders are filled in by `fill()`.
+ */
+import type { LanguageCode, PackageId } from "./studio";
+
+export type Locale = "en" | "my";
+export const locales: Locale[] = ["en", "my"];
+export const localePath: Record<Locale, string> = { en: "/", my: "/my" };
+
+/** Replaces {key} placeholders. */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in values ? String(values[k]) : m));
+}
+
+interface Item {
+  title: string;
+  text: string;
+}
+
+export interface Content {
+  meta: { title: string; description: string };
+  /** Label of the link that switches to the other language. */
+  switchTo: string;
+  nav: { features: string; demo: string; packages: string; how: string; faq: string };
+  whatsappUs: string;
+  callUs: string;
+  backToTop: string;
+  hero: {
+    script: string;
+    /** Headline = before + <em>em</em> + after */
+    titleBefore: string;
+    titleEm: string;
+    titleAfter: string;
+    text: string;
+    viewDemo: string;
+    languagesLabel: string;
+    rsvpTitle: string;
+    rsvpText: string;
+    langTitle: string;
+    langText: string;
+    altOpening: string;
+    altRsvp: string;
+  };
+  reasons: { eyebrow: string; title: string; items: Item[] };
+  features: { eyebrow: string; title: string; items: Item[] };
+  demo: { eyebrow: string; title: string; text: string; open: string; scanQr: string; qrHint: string; qrAlt: string; frameLabel: string; frameAlt: string };
+  themes: { eyebrow: string; title: string; text: string };
+  packages: {
+    eyebrow: string;
+    title: string;
+    launchOffer: string;
+    mostPopular: string;
+    /** "from RM 899": text before / after the price */
+    fromBefore: string;
+    fromAfter: string;
+    choose: string;
+    notIncluded: string;
+    items: Record<PackageId, { summary: string; includes: string[]; notIncluded?: string[] }>;
+    addOns: { label: string; price: string }[];
+    paymentNote: string;
+    preferForm: string;
+    sendEnquiry: string;
+  };
+  how: { eyebrow: string; title: string; steps: Item[] };
+  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  contact: { eyebrow: string; title: string; text: string; whatsappText: string; callText: string };
+  form: {
+    title: string;
+    names: string;
+    namesPlaceholder: string;
+    date: string;
+    package: string;
+    notSure: string;
+    languages: string;
+    phone: string;
+    message: string;
+    optional: string;
+    messagePlaceholder: string;
+    send: string;
+    sending: string;
+    thanksTitle: string;
+    thanksText: string;
+    alsoWhatsapp: string;
+    failed: string;
+    sendOnWhatsapp: string;
+    errors: { names: string; phone: string; weddingDate: string };
+    /** Used to write the WhatsApp message from the form. */
+    summary: { intro: string; names: string; date: string; package: string; languages: string; message: string };
+    languageNames: Record<LanguageCode, string>;
+  };
+  footer: { tagline: string; city: string };
+  messages: { general: string; package: string };
+}
+
+const en: Content = {
+  meta: {
+    title: "Crown & Seal Studio · Wedding invitation websites",
+    description:
+      "Wedding invitation websites that open like a letter — envelope opening, your story, venue map and online RSVP, in Burmese, English, Chinese and Malay. From RM 199.",
+  },
+  switchTo: "မြန်မာ",
+  nav: { features: "Features", demo: "Live demo", packages: "Packages", how: "How it works", faq: "FAQ" },
+  whatsappUs: "WhatsApp us",
+  callUs: "Call us",
+  backToTop: "Crown & Seal Studio — back to top",
+  hero: {
+    script: "Your love. Your story.",
+    titleBefore: "Wedding invitations that ",
+    titleEm: "open like a letter",
+    titleAfter: "",
+    text: "A beautiful wedding website your guests open with one tap — the envelope, your story, the venue map and RSVP, in the languages your families speak.",
+    viewDemo: "View live demo",
+    languagesLabel: "Your invitation in",
+    rsvpTitle: "Online RSVP",
+    rsvpText: "Replies arrive instantly",
+    langTitle: "4 languages",
+    langText: "Guests choose theirs",
+    altOpening: "Opening page of a real Crown & Seal invitation, with the wax-seal envelope",
+    altRsvp: "RSVP page of a real Crown & Seal invitation",
+  },
+  reasons: {
+    eyebrow: "Why a wedding website",
+    title: "More than a card on WhatsApp",
+    items: [
+      { title: "One link for everyone", text: "Share it on WhatsApp, Viber or Messenger. Nothing to print or post." },
+      { title: "RSVP in one tap", text: "Guests reply online and you see who's coming — no chasing replies." },
+      { title: "Every family's language", text: "Burmese, English, Chinese and Malay — properly written, not machine-translated." },
+      { title: "Change it anytime", text: "Time or venue changed? We update it — the link your guests have stays the same." },
+    ],
+  },
+  features: {
+    eyebrow: "Everything included",
+    title: "Made for your wedding day",
+    items: [
+      { title: "Envelope opening", text: "A wax-seal envelope that opens to your invitation" },
+      { title: "Your music", text: "A song of your choice plays softly" },
+      { title: "Live countdown", text: "Days, hours and minutes to the big day" },
+      { title: "Venue map", text: "Google Maps directions in one tap" },
+      { title: "Our Story", text: "How you met, told in a photo timeline" },
+      { title: "Photo gallery", text: "Pre-wedding photos in albums" },
+      { title: "Dress code", text: "Colour palette so guests match your day" },
+      { title: "Couple dashboard", text: "Guest list, photos and theme in your hands" },
+    ],
+  },
+  demo: {
+    eyebrow: "Live demo",
+    title: "See a real invitation",
+    text: "A real wedding in Kuala Lumpur, shared with the couple's kind permission. Open it on your phone, tap the seal, switch languages — exactly what your guests will see.",
+    open: "Open the demo",
+    scanQr: "Scan QR on your phone",
+    qrHint: "Point your phone camera here to open the invitation.",
+    qrAlt: "QR code for the live demo invitation",
+    frameLabel: "Open the live demo invitation",
+    frameAlt: "The live demo invitation on a computer screen",
+  },
+  themes: {
+    eyebrow: "Choose your colours",
+    title: "Five designs to start from",
+    text: "Each matched to the invitation's artwork — or we tailor the colours to your wedding palette.",
+  },
+  packages: {
+    eyebrow: "Packages",
+    title: "Simple, one-time prices",
+    launchOffer: "Launch offer — 20% off for our first 5 couples",
+    mostPopular: "Most popular",
+    fromBefore: "from",
+    fromAfter: "",
+    choose: "Choose {name}",
+    notIncluded: "Not included:",
+    items: {
+      essential: {
+        summary: "A beautiful one-page invitation",
+        includes: ["Envelope opening & invitation", "Countdown, venue map & music", "RSVP by WhatsApp button", "1 language · 1 design", "1 round of changes", "Online for 3 months"],
+        notIncluded: ["Online RSVP form", "Gallery & Our Story"],
+      },
+      classic: {
+        summary: "One page with online RSVP",
+        includes: ["Everything in Essential", "Online RSVP form", "Guest list link for the couple", "Photo gallery on the page", "2 languages", "2 rounds of changes", "Online for 6 months"],
+        notIncluded: ["Our Story & separate pages"],
+      },
+      signature: {
+        summary: "The full invitation website",
+        includes: ["Everything in Classic", "Opening page & menu bar", "Our Story, Gallery & RSVP pages", "Dress code section", "Up to 4 languages", "3 rounds of changes", "Online for 12 months"],
+      },
+      premium: {
+        summary: "Custom design + your own dashboard",
+        includes: ["Everything in Signature", "Couple dashboard", "Upload & arrange your own photos", "Change theme & language yourselves", "Custom design touches", "Changes until the wedding day", "Online for 12 months"],
+      },
+    },
+    addOns: [
+      { label: "Extra language", price: "RM 50" },
+      { label: "Rush, 48 hours (ready-made design)", price: "RM 80" },
+      { label: "Rush, 3–4 days (custom design)", price: "RM 150" },
+      { label: "6 more months online", price: "RM 50" },
+      { label: "Your own .com address", price: "RM 99/yr" },
+    ],
+    paymentNote: "50% deposit to start · balance before your link goes to guests · ready in 5–7 days",
+    preferForm: "Prefer a form?",
+    sendEnquiry: "Send an enquiry ↓",
+  },
+  how: {
+    eyebrow: "How it works",
+    title: "From hello to “we're sharing it!”",
+    steps: [
+      { title: "Choose a package", text: "Message us on WhatsApp or send the form below." },
+      { title: "Send your details", text: "Names, date, venue, photos and the words you'd like." },
+      { title: "Preview & adjust", text: "We send you a private preview link and fine-tune it together." },
+      { title: "Share your link", text: "Send it to your guests and watch the RSVPs arrive." },
+    ],
+  },
+  faq: {
+    eyebrow: "Questions",
+    title: "Good to know",
+    items: [
+      { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: Essential, Classic and any ready-made design in 48 hours (RM 80); a custom design in 3–4 days (RM 150). Rush time starts once we have all your details and photos." },
+      { q: "Do guests need to install anything?", a: "No. It's a normal link — it opens in any phone's browser." },
+      { q: "Can we change details after sharing?", a: "Yes. We update the website and the link stays the same." },
+      { q: "How do we pay?", a: "Bank transfer or e-wallet. 50% to start, the rest before you share the link." },
+      { q: "Can you write it in Burmese?", a: "Yes — Burmese, English, Chinese and Malay, written carefully by people, not a translator app." },
+      { q: "What happens after the wedding?", a: "Your site stays online for your package's period. Extend it anytime to keep the memories." },
+    ],
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's create your invitation",
+    text: "Tell us about your day — we usually reply within a few hours.",
+    whatsappText: "Fastest reply · opens a chat",
+    callText: "Tap to call",
+  },
+  form: {
+    title: "Send an enquiry",
+    names: "Your names",
+    namesPlaceholder: "e.g. Aung & May",
+    date: "Wedding date",
+    package: "Package",
+    notSure: "Not sure yet",
+    languages: "Languages",
+    phone: "WhatsApp number",
+    message: "Message",
+    optional: "(optional)",
+    messagePlaceholder: "Anything you'd like us to know…",
+    send: "Send enquiry",
+    sending: "Sending…",
+    thanksTitle: "Thank you!",
+    thanksText: "We've received your enquiry and will message you on WhatsApp, usually within a few hours.",
+    alsoWhatsapp: "Also message us on WhatsApp",
+    failed: "Sorry, the form couldn't be sent just now. Please send the same details on WhatsApp — they're already filled in for you.",
+    sendOnWhatsapp: "Send on WhatsApp",
+    errors: {
+      names: "Please write your names.",
+      phone: "Please enter a phone number we can WhatsApp, e.g. 012-345 6789.",
+      weddingDate: "Please pick a date.",
+    },
+    summary: {
+      intro: "Hi Crown & Seal Studio! I'd like to make a wedding invitation.",
+      names: "Names",
+      date: "Wedding date",
+      package: "Package",
+      languages: "Languages",
+      message: "Message",
+    },
+    languageNames: { my: "Burmese", en: "English", zh: "Chinese", ms: "Malay" },
+  },
+  footer: { tagline: "Your love. Your story. Forever.", city: "Kuala Lumpur" },
+  messages: {
+    general: "Hi Crown & Seal Studio! I'd like to know more about your wedding invitation websites.",
+    package: "Hi Crown & Seal Studio! I'm interested in the {name} package ({price}).",
+  },
+};
+
+const my: Content = {
+  meta: {
+    title: "Crown & Seal Studio · မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်",
+    description:
+      "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 199 မှစ။",
+  },
+  switchTo: "English",
+  nav: { features: "ပါဝင်သည်များ", demo: "နမူနာ", packages: "ပက်ကေ့ချ်များ", how: "လုပ်ဆောင်ပုံ", faq: "မေးခွန်းများ" },
+  whatsappUs: "WhatsApp ပို့ရန်",
+  callUs: "ဖုန်းခေါ်ရန်",
+  backToTop: "Crown & Seal Studio — အပေါ်ဆုံးသို့",
+  hero: {
+    script: "Your love. Your story.",
+    titleBefore: "",
+    titleEm: "စာအိတ်ဖွင့်သလို",
+    titleAfter: " ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ",
+    text: "ဧည့်သည်တွေ တစ်ချက်နှိပ်ရုံနဲ့ ဖွင့်ကြည့်နိုင်တဲ့ လှပတဲ့ မင်္ဂလာဝက်ဘ်ဆိုက် — စာအိတ်၊ သင်တို့ရဲ့ ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ RSVP ကို မိသားစုတွေ ပြောတဲ့ ဘာသာစကားနဲ့ပါ။",
+    viewDemo: "နမူနာ ကြည့်ရန်",
+    languagesLabel: "ဖိတ်စာ ရေးပေးနိုင်သော ဘာသာ",
+    rsvpTitle: "အွန်လိုင်း RSVP",
+    rsvpText: "အကြောင်းပြန်ချက် ချက်ချင်းရောက်",
+    langTitle: "ဘာသာစကား 4 မျိုး",
+    langText: "ဧည့်သည်များ စိတ်ကြိုက်ရွေး",
+    altOpening: "Crown & Seal ဖိတ်စာ အစစ်၏ အဖွင့်စာမျက်နှာ၊ တံဆိပ်ခတ်ထားသော စာအိတ်နှင့်",
+    altRsvp: "Crown & Seal ဖိတ်စာ အစစ်၏ RSVP စာမျက်နှာ",
+  },
+  reasons: {
+    eyebrow: "ဘာကြောင့် မင်္ဂလာဝက်ဘ်ဆိုက်လဲ",
+    title: "WhatsApp ပေါ်က ကတ်ပြားတစ်ချပ်ထက် ပိုပါတယ်",
+    items: [
+      { title: "လင့်ခ်တစ်ခုတည်းနဲ့ အားလုံးဆီ", text: "WhatsApp၊ Viber ဒါမှမဟုတ် Messenger ကနေ ပို့လိုက်ရုံပါပဲ။ ပုံနှိပ်စရာ၊ စာတိုက်ကပို့စရာ မလိုပါ။" },
+      { title: "တစ်ချက်နှိပ်ရုံနဲ့ RSVP", text: "ဧည့်သည်တွေ အွန်လိုင်းကနေ အကြောင်းပြန်ပြီး ဘယ်သူတွေ လာမလဲ ချက်ချင်းသိရပါတယ် — တစ်ယောက်ချင်း လိုက်မေးစရာ မလိုတော့ပါ။" },
+      { title: "မိသားစုတိုင်းရဲ့ ဘာသာစကား", text: "မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး — စက်နဲ့ ဘာသာပြန်တာမဟုတ်ဘဲ သေချာ ရေးသားပေးပါတယ်။" },
+      { title: "ဘယ်အချိန်မဆို ပြင်နိုင်", text: "အချိန် ဒါမှမဟုတ် နေရာ ပြောင်းသွားလား? ကျွန်ုပ်တို့ ပြင်ပေးပါမယ် — ဧည့်သည်တွေဆီ ပို့ထားတဲ့ လင့်ခ်ကတော့ မပြောင်းပါဘူး။" },
+    ],
+  },
+  features: {
+    eyebrow: "အားလုံး ပါဝင်ပြီးသား",
+    title: "သင်တို့ရဲ့ မင်္ဂလာနေ့အတွက် ဖန်တီးထားတာပါ",
+    items: [
+      { title: "စာအိတ်ဖွင့်ခြင်း", text: "တံဆိပ်ခတ်ထားတဲ့ စာအိတ်လေး ဖွင့်လိုက်တာနဲ့ ဖိတ်စာ ပေါ်လာပါမယ်" },
+      { title: "သင်တို့ရဲ့ သီချင်း", text: "ကြိုက်နှစ်သက်တဲ့ သီချင်းလေး ညင်ညင်သာသာ ဖွင့်ပေးထားမယ်" },
+      { title: "ရက်ရေတွက်ခြင်း", text: "မင်္ဂလာနေ့အထိ ကျန်တဲ့ ရက်၊ နာရီ၊ မိနစ်" },
+      { title: "ခန်းမ မြေပုံ", text: "Google Maps လမ်းညွှန်ကို တစ်ချက်နှိပ်ရုံ" },
+      { title: "ချစ်ခြင်းဇာတ်လမ်း", text: "ဘယ်လို ဆုံတွေ့ခဲ့ကြလဲဆိုတာ ဓာတ်ပုံတွေနဲ့ ပြောပြ" },
+      { title: "ဓာတ်ပုံပြခန်း", text: "Pre-wedding ဓာတ်ပုံတွေကို အယ်လ်ဘမ်လိုက်" },
+      { title: "ဝတ်စားဆင်ယင်မှု", text: "ဧည့်သည်တွေ အရောင်ညှိဝတ်နိုင်ဖို့ အရောင်စုံ" },
+      { title: "Couple Dashboard", text: "ဧည့်သည်စာရင်း၊ ဓာတ်ပုံနဲ့ အရောင်ပုံစံကို ကိုယ်တိုင် စီမံ" },
+    ],
+  },
+  demo: {
+    eyebrow: "နမူနာ အစစ်",
+    title: "ဖိတ်စာ အစစ်ကို ကြည့်ပါ",
+    text: "ကွာလာလမ်ပူမှာ ကျင်းပမယ့် မင်္ဂလာပွဲ အစစ်ပါ — သတို့သား၊ သတို့သမီးရဲ့ ခွင့်ပြုချက်နဲ့ မျှဝေထားတာပါ။ ဖုန်းနဲ့ဖွင့်ပြီး တံဆိပ်ကို နှိပ်ကြည့်၊ ဘာသာစကား ပြောင်းကြည့်ပါ — ဧည့်သည်တွေ မြင်ရမယ့်အတိုင်း အတိအကျပါပဲ။",
+    open: "နမူနာ ဖွင့်ရန်",
+    scanQr: "ဖုန်းနဲ့ QR စကင်ဖတ်ရန်",
+    qrHint: "ဖိတ်စာကို ဖွင့်ဖို့ ဖုန်းကင်မရာနဲ့ ဒီကို ချိန်ပါ။",
+    qrAlt: "နမူနာ ဖိတ်စာအတွက် QR ကုဒ်",
+    frameLabel: "နမူနာ ဖိတ်စာကို ဖွင့်ရန်",
+    frameAlt: "ကွန်ပျူတာ မျက်နှာပြင်ပေါ်ရှိ နမူနာ ဖိတ်စာ",
+  },
+  themes: {
+    eyebrow: "အရောင် ရွေးပါ",
+    title: "စတင်ရွေးချယ်နိုင်တဲ့ ဒီဇိုင်း 5 မျိုး",
+    text: "တစ်ခုချင်းစီကို ဖိတ်စာရဲ့ ပန်းချီနဲ့ လိုက်ဖက်အောင် ညှိထားပါတယ် — ဒါမှမဟုတ် သင်တို့ မင်္ဂလာပွဲရဲ့ အရောင်နဲ့ ကိုက်အောင် ပြင်ပေးပါမယ်။",
+  },
+  packages: {
+    eyebrow: "ပက်ကေ့ချ်များ",
+    title: "ရိုးရှင်းပြီး တစ်ကြိမ်တည်း ပေးရတဲ့ ဈေးနှုန်း",
+    launchOffer: "စတင်ဖွင့်လှစ်ခြင်း အထူးလျှော့ဈေး — ပထမဆုံး စုံတွဲ 5 တွဲအတွက် 20% လျှော့",
+    mostPopular: "လူကြိုက်အများဆုံး",
+    fromBefore: "",
+    fromAfter: "မှစ",
+    choose: "{name} ရွေးမည်",
+    notIncluded: "မပါဝင်ပါ:",
+    items: {
+      essential: {
+        summary: "လှပတဲ့ တစ်မျက်နှာတည်း ဖိတ်စာ",
+        includes: ["စာအိတ်ဖွင့်ခြင်းနှင့် ဖိတ်စာ", "ရက်ရေတွက်ခြင်း၊ ခန်းမမြေပုံနှင့် သီချင်း", "WhatsApp ခလုတ်ဖြင့် RSVP", "ဘာသာ 1 မျိုး · ဒီဇိုင်း 1 မျိုး", "ပြင်ဆင်ချက် 1 ကြိမ်", "အွန်လိုင်းပေါ်တွင် 3 လ"],
+        notIncluded: ["အွန်လိုင်း RSVP ဖောင်", "ဓာတ်ပုံပြခန်းနှင့် ချစ်ခြင်းဇာတ်လမ်း"],
+      },
+      classic: {
+        summary: "အွန်လိုင်း RSVP ပါဝင်တဲ့ တစ်မျက်နှာ ဖိတ်စာ",
+        includes: ["Essential ပါ အားလုံး", "အွန်လိုင်း RSVP ဖောင်", "စုံတွဲအတွက် ဧည့်သည်စာရင်း လင့်ခ်", "စာမျက်နှာပေါ်တွင် ဓာတ်ပုံပြခန်း", "ဘာသာစကား 2 မျိုး", "ပြင်ဆင်ချက် 2 ကြိမ်", "အွန်လိုင်းပေါ်တွင် 6 လ"],
+        notIncluded: ["ချစ်ခြင်းဇာတ်လမ်းနှင့် သီးခြားစာမျက်နှာများ"],
+      },
+      signature: {
+        summary: "ဖိတ်စာ ဝက်ဘ်ဆိုက် အပြည့်အစုံ",
+        includes: ["Classic ပါ အားလုံး", "အဖွင့်စာမျက်နှာနှင့် မီနူးဘား", "ချစ်ခြင်းဇာတ်လမ်း၊ ဓာတ်ပုံပြခန်းနှင့် RSVP စာမျက်နှာများ", "ဝတ်စားဆင်ယင်မှု အပိုင်း", "ဘာသာစကား 4 မျိုးအထိ", "ပြင်ဆင်ချက် 3 ကြိမ်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
+      },
+      premium: {
+        summary: "စိတ်ကြိုက်ဒီဇိုင်း + ကိုယ်ပိုင် Dashboard",
+        includes: ["Signature ပါ အားလုံး", "Couple Dashboard", "ကိုယ်ပိုင်ဓာတ်ပုံများ တင်ပြီး စီစဉ်နိုင်", "အရောင်ပုံစံနှင့် ဘာသာစကား ကိုယ်တိုင်ပြောင်းနိုင်", "စိတ်ကြိုက် ဒီဇိုင်းပြင်ဆင်မှု", "မင်္ဂလာနေ့အထိ ပြင်ဆင်နိုင်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
+      },
+    },
+    addOns: [
+      { label: "ဘာသာစကား အပို", price: "RM 50" },
+      { label: "အမြန် 48 နာရီ (အသင့်ဒီဇိုင်း)", price: "RM 80" },
+      { label: "အမြန် 3–4 ရက် (စိတ်ကြိုက်ဒီဇိုင်း)", price: "RM 150" },
+      { label: "အွန်လိုင်း 6 လ ထပ်တိုး", price: "RM 50" },
+      { label: "ကိုယ်ပိုင် .com လိပ်စာ", price: "RM 99/နှစ်" },
+    ],
+    paymentNote: "စတင်ရန် 50% စရံ · ဧည့်သည်များဆီ လင့်ခ်မပို့မီ ကျန်ငွေ · 5–7 ရက်အတွင်း အဆင်သင့်",
+    preferForm: "ဖောင်နဲ့ ပို့ချင်ပါသလား?",
+    sendEnquiry: "စုံစမ်းမေးမြန်းရန် ↓",
+  },
+  how: {
+    eyebrow: "လုပ်ဆောင်ပုံ",
+    title: "“မင်္ဂလာပါ” ကနေ “ပို့လိုက်ပြီ!” အထိ",
+    steps: [
+      { title: "ပက်ကေ့ချ် ရွေးပါ", text: "WhatsApp ပို့ပါ ဒါမှမဟုတ် အောက်က ဖောင်ကို ဖြည့်ပါ။" },
+      { title: "အချက်အလက် ပို့ပါ", text: "နာမည်၊ ရက်စွဲ၊ ခန်းမ၊ ဓာတ်ပုံနဲ့ ထည့်ချင်တဲ့ စာသားများ။" },
+      { title: "ကြည့်ပြီး ပြင်ဆင်ပါ", text: "သီးသန့် နမူနာလင့်ခ် ပို့ပေးပြီး အတူတူ ချိန်ညှိပါမယ်။" },
+      { title: "လင့်ခ် မျှဝေပါ", text: "ဧည့်သည်တွေဆီ ပို့ပြီး RSVP တွေ ဝင်လာတာကို ကြည့်ပါ။" },
+    ],
+  },
+  faq: {
+    eyebrow: "မေးခွန်းများ",
+    title: "သိထားသင့်တာလေးတွေ",
+    items: [
+      { q: "ဘယ်လောက်ကြာမလဲ?", a: "အချက်အလက်တွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 5–7 ရက်ပါ။ ပိုမြန်ချင်ရင် အမြန်ဝန်ဆောင်မှု ထည့်ပါ — Essential၊ Classic နဲ့ အသင့်ဒီဇိုင်းတွေကို 48 နာရီ (RM 80)၊ စိတ်ကြိုက်ဒီဇိုင်းကို 3–4 ရက် (RM 150)။ အချက်အလက်နဲ့ ဓာတ်ပုံ အားလုံးရပြီးမှ အချိန် စတွက်ပါတယ်။" },
+      { q: "ဧည့်သည်တွေ ဘာမှ install လုပ်ရမလား?", a: "မလိုပါဘူး။ ရိုးရိုး လင့်ခ်တစ်ခုပါ — ဘယ်ဖုန်းရဲ့ browser မှာမဆို ပွင့်ပါတယ်။" },
+      { q: "မျှဝေပြီးမှ အချက်အလက် ပြင်လို့ရလား?", a: "ရပါတယ်။ ဝက်ဘ်ဆိုက်ကို ပြင်ပေးပြီး လင့်ခ်ကတော့ အတူတူပဲ ရှိနေပါမယ်။" },
+      { q: "ဘယ်လို ငွေပေးချေရမလဲ?", a: "ဘဏ်လွှဲ ဒါမှမဟုတ် e-wallet နဲ့ပါ။ စတင်ဖို့ 50%၊ ကျန်ငွေကို လင့်ခ် မမျှဝေခင် ပေးချေပါ။" },
+      { q: "မြန်မာလို ရေးပေးနိုင်လား?", a: "ရပါတယ် — မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာတွေကို ဘာသာပြန် app မသုံးဘဲ လူကိုယ်တိုင် သေချာ ရေးပေးပါတယ်။" },
+      { q: "မင်္ဂလာပွဲ ပြီးရင်ကော?", a: "သင့်ပက်ကေ့ချ်ရဲ့ သတ်မှတ်ကာလအတွင်း ဝက်ဘ်ဆိုက် ဆက်ရှိနေပါမယ်။ အမှတ်တရအဖြစ် ဆက်ထားချင်ရင် ဘယ်အချိန်မဆို သက်တမ်းတိုးနိုင်ပါတယ်။" },
+    ],
+  },
+  contact: {
+    eyebrow: "ဆက်သွယ်ရန်",
+    title: "သင်တို့ရဲ့ ဖိတ်စာကို အတူ ဖန်တီးကြရအောင်",
+    text: "သင်တို့ရဲ့ မင်္ဂလာနေ့အကြောင်း ပြောပြပါ — များသောအားဖြင့် နာရီအနည်းငယ်အတွင်း ပြန်ကြားပါတယ်။",
+    whatsappText: "အမြန်ဆုံး ပြန်ကြားပါတယ် · chat ပွင့်ပါမယ်",
+    callText: "နှိပ်ပြီး ခေါ်ပါ",
+  },
+  form: {
+    title: "စုံစမ်းမေးမြန်းရန်",
+    names: "သင်တို့၏ အမည်",
+    namesPlaceholder: "ဥပမာ - အောင် & မေ",
+    date: "မင်္ဂလာနေ့",
+    package: "ပက်ကေ့ချ်",
+    notSure: "မသေချာသေးပါ",
+    languages: "ဘာသာစကား",
+    phone: "WhatsApp ဖုန်းနံပါတ်",
+    message: "မက်ဆေ့ချ်",
+    optional: "(မဖြစ်မနေ မဟုတ်ပါ)",
+    messagePlaceholder: "သိစေချင်တာ ဘာမဆို ရေးပါ…",
+    send: "ပို့မည်",
+    sending: "ပို့နေသည်…",
+    thanksTitle: "ကျေးဇူးတင်ပါတယ်!",
+    thanksText: "စုံစမ်းချက် ရောက်ရှိပါပြီ။ များသောအားဖြင့် နာရီအနည်းငယ်အတွင်း WhatsApp ကနေ ပြန်ဆက်သွယ်ပါမယ်။",
+    alsoWhatsapp: "WhatsApp နဲ့လည်း ပို့ရန်",
+    failed: "ဝမ်းနည်းပါတယ်၊ ဖောင်ကို ယခု ပို့လို့ မရပါ။ အချက်အလက်တွေ ဖြည့်ပြီးသားမို့ WhatsApp ကနေ ပို့ပေးပါ။",
+    sendOnWhatsapp: "WhatsApp မှ ပို့ရန်",
+    errors: {
+      names: "အမည် ရေးပေးပါ။",
+      phone: "WhatsApp ဆက်သွယ်လို့ရတဲ့ ဖုန်းနံပါတ် ထည့်ပေးပါ၊ ဥပမာ 012-345 6789။",
+      weddingDate: "ရက်စွဲ ရွေးပေးပါ။",
+    },
+    summary: {
+      intro: "မင်္ဂလာပါ Crown & Seal Studio! မင်္ဂလာဖိတ်စာ လုပ်ချင်ပါတယ်။",
+      names: "အမည်",
+      date: "မင်္ဂလာနေ့",
+      package: "ပက်ကေ့ချ်",
+      languages: "ဘာသာစကား",
+      message: "မက်ဆေ့ချ်",
+    },
+    languageNames: { my: "မြန်မာ", en: "အင်္ဂလိပ်", zh: "တရုတ်", ms: "မလေး" },
+  },
+  footer: { tagline: "သင်တို့၏ အချစ်။ သင်တို့၏ ဇာတ်လမ်း။ ထာဝရ။", city: "ကွာလာလမ်ပူ" },
+  messages: {
+    general: "မင်္ဂလာပါ Crown & Seal Studio! မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်အကြောင်း သိချင်ပါတယ်။",
+    package: "မင်္ဂလာပါ Crown & Seal Studio! {name} ပက်ကေ့ချ် ({price}) ကို စိတ်ဝင်စားပါတယ်။",
+  },
+};
+
+export const content: Record<Locale, Content> = { en, my };

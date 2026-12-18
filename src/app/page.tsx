@@ -1,28 +1,16 @@
-import { Contact, Footer } from "@/components/Contact";
-import { Features, Reasons } from "@/components/Features";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Faq, HowItWorks } from "@/components/HowItWorks";
-import { LiveDemo } from "@/components/LiveDemo";
-import { Packages } from "@/components/Packages";
-import { Themes } from "@/components/Themes";
+import type { Metadata } from "next";
+import { StudioPage } from "@/components/StudioPage";
+import { content } from "@/data/content";
+
+const { title, description } = content.en.meta;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/", languages: { en: "/", my: "/my" } },
+  openGraph: { title, description, url: "/", locale: "en_MY" },
+};
 
 export default function Home() {
-  return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Reasons />
-        <Features />
-        <LiveDemo />
-        <Themes />
-        <Packages />
-        <HowItWorks />
-        <Faq />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
+  return <StudioPage locale="en" />;
 }
