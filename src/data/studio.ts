@@ -176,7 +176,7 @@ export const packages: Package[] = [
 
 export const addOns = [
   { label: "Extra language", price: "RM 50" },
-  { label: "Rush, ready in 48 hours", price: "RM 80" },
+  { label: "Rush: 48 hours (custom designs 3–4 days)", price: "RM 80" },
   { label: "6 more months online", price: "RM 50" },
   { label: "Your own .com address", price: "RM 99/yr" },
 ];
@@ -197,7 +197,7 @@ export const steps = [
 ];
 
 export const faqs = [
-  { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add the 48-hour rush." },
+  { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: Essential, Classic and any ready-made design in 48 hours; a custom design in 3–4 days. Rush time starts once we have all your details and photos." },
   { q: "Do guests need to install anything?", a: "No. It's a normal link — it opens in any phone's browser." },
   { q: "Can we change details after sharing?", a: "Yes. We update the website and the link stays the same." },
   { q: "How do we pay?", a: "Bank transfer or e-wallet. 50% to start, the rest before you share the link." },
