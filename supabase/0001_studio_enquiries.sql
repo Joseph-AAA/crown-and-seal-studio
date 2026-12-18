@@ -18,3 +18,7 @@ create table if not exists public.studio_enquiries (
 create index if not exists studio_enquiries_created_at_idx on public.studio_enquiries (created_at desc);
 
 alter table public.studio_enquiries enable row level security;
+
+-- New Supabase projects don't grant access to tables created in SQL.
+-- Only the server key (service_role) gets access; the public key gets none.
+grant select, insert, update, delete on table public.studio_enquiries to service_role;
