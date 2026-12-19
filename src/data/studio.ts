@@ -59,7 +59,7 @@ export const themes = [
   { name: "Midnight Elegance", sky: "#243b5a", bloom: "#a9946a", dot: "#a9946a", swatches: ["#243b5a", "#a9946a", "#5b7393", "#f1f0ec"] },
 ];
 
-export type PackageId = "essential" | "classic" | "signature" | "premium";
+export type PackageId = "essential" | "classic" | "signature" | "premium" | "royal";
 
 /**
  * A finished design customers can preview inside a package.
@@ -85,7 +85,7 @@ export interface Package {
 }
 
 export const packages: Package[] = [
-  { id: "essential", name: "Essential", price: 199, designs: [] },
+  { id: "essential", name: "Essential", price: 229, designs: [] },
   { id: "classic", name: "Classic", price: 399, designs: [] },
   {
     id: "signature",
@@ -94,7 +94,14 @@ export const packages: Package[] = [
     popular: true,
     designs: [{ name: "Royal Envelope", image: "/images/demo/phone-opening.jpg", demoUrl: demo.url }],
   },
-  { id: "premium", name: "Premium", price: 899, priceFrom: true, designs: [] },
+  { id: "premium", name: "Premium", price: 899, designs: [] },
+  /** Made from scratch for one couple; shown as a wide card under the other four. */
+  { id: "royal", name: "Royal", price: 1499, priceFrom: true, designs: [] },
 ];
+
+/** "1,499" — prices are written the same way in every language. */
+export function formatPrice(price: number): string {
+  return price.toLocaleString("en-US");
+}
 
 export const sectionIds = { features: "features", demo: "demo", packages: "packages", how: "how", faq: "faq", contact: "contact" };

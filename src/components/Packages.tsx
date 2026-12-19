@@ -1,11 +1,27 @@
 import { fill, type Content } from "@/data/content";
-import { packages, sectionIds, whatsappLink } from "@/data/studio";
+import { formatPrice, packages, sectionIds, whatsappLink, type Package } from "@/data/studio";
 import { buttonClass } from "./Buttons";
-import { Icon, WhatsAppIcon } from "./Icons";
+import { Crown, Icon, WhatsAppIcon } from "./Icons";
 import { SectionHeading } from "./SectionHeading";
+
+/** "RM 899", or "from RM 1,499" in the page's language (for the WhatsApp message). */
+function priceLabel(p: Package, t: Content["packages"]): string {
+  const rm = `RM ${formatPrice(p.price)}`;
+  return p.priceFrom ? [t.fromBefore, rm, t.fromAfter].filter(Boolean).join(" ") : rm;
+}
+
+function Check({ dark }: { dark?: boolean }) {
+  return (
+    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${dark ? "bg-gold/30 text-gold-pale" : "bg-gold-pale text-gold-deep"}`}>
+      <Icon name="check" className="h-3 w-3" />
+    </span>
+  );
+}
 
 export function Packages({ c }: { c: Content }) {
   const t = c.packages;
+  const cards = packages.filter((p) => p.id !== "royal");
+  const royal = packages.find((p) => p.id === "royal");
   return (
     <section id={sectionIds.packages} className="px-5 py-20 sm:px-8 sm:py-24">
       <SectionHeading eyebrow={t.eyebrow} title={t.title} />
@@ -14,10 +30,10 @@ export function Packages({ c }: { c: Content }) {
       </p>
 
       <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-4 lg:items-start">
-        {packages.map((p) => {
+        {cards.map((p) => {
           const dark = p.popular;
           const text = t.items[p.id];
-          const price = p.priceFrom ? [t.fromBefore, `RM ${p.price}`, t.fromAfter].filter(Boolean).join(" ") : `RM ${p.price}`;
+          const price = priceLabel(p, t);
           return (
             <article
               key={p.id}
@@ -37,16 +53,14 @@ export function Packages({ c }: { c: Content }) {
               <p className="mt-5 flex items-baseline gap-1.5">
                 {p.priceFrom && t.fromBefore && <span className={`text-[14px] ${dark ? "text-white/75" : "text-ink-soft"}`}>{t.fromBefore}</span>}
                 <span className="text-[14px] font-medium">RM</span>
-                <span className="font-display text-[3.4rem] leading-none">{p.price}</span>
+                <span className="font-display text-[3.4rem] leading-none">{formatPrice(p.price)}</span>
                 {p.priceFrom && t.fromAfter && <span className={`text-[14px] ${dark ? "text-white/75" : "text-ink-soft"}`}>{t.fromAfter}</span>}
               </p>
 
               <ul className="mt-6 flex-1 space-y-3 text-[14.5px]">
                 {text.includes.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${dark ? "bg-gold/30 text-gold-pale" : "bg-gold-pale text-gold-deep"}`}>
-                      <Icon name="check" className="h-3 w-3" />
-                    </span>
+                    <Check dark={dark} />
                     {item}
                   </li>
                 ))}
@@ -82,6 +96,8 @@ export function Packages({ c }: { c: Content }) {
         })}
       </div>
 
+      {royal && <RoyalCard p={royal} c={c} />}
+
       <ul className="mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-3 text-[14px] text-ink-soft">
         {t.addOns.map((a) => (
           <li key={a.label} className="rounded-full border border-line bg-white px-4 py-2">
@@ -97,5 +113,50 @@ export function Packages({ c }: { c: Content }) {
         </a>
       </p>
     </section>
+  );
+}
+
+/** The made-from-scratch package: one wide card under the other four. */
+function RoyalCard({ p, c }: { p: Package; c: Content }) {
+  const t = c.packages;
+  const text = t.items[p.id];
+  return (
+    <article className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-[1.6rem] border border-gold/45 bg-[linear-gradient(135deg,#fffaf3,#f8ecdf)] p-7 shadow-[0_30px_60px_-35px_rgb(74_30_38/0.45)] sm:p-9">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold/10" aria-hidden="true" />
+      <div className="relative grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
+        <div className="flex flex-col">
+          <p className="eyebrow flex items-center gap-2 text-[12px] uppercase tracking-[0.24em] text-gold-deep">
+            <Crown className="h-3.5 w-5" /> {t.royalBadge}
+          </p>
+          <h3 lang="en" className="mt-3 font-display text-[2.4rem] leading-none text-maroon">{p.name}</h3>
+          <p className="mt-2 text-[14.5px] text-ink-soft">{text.summary}</p>
+          <p className="mt-5 flex items-baseline gap-1.5 text-maroon">
+            {t.fromBefore && <span className="text-[14px] text-ink-soft">{t.fromBefore}</span>}
+            <span className="text-[14px] font-medium">RM</span>
+            <span className="font-display text-[3.4rem] leading-none">{formatPrice(p.price)}</span>
+            {t.fromAfter && <span className="text-[14px] text-ink-soft">{t.fromAfter}</span>}
+          </p>
+          <a
+            href={whatsappLink(fill(c.messages.package, { name: p.name, price: priceLabel(p, t) }))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${buttonClass} mt-7 w-full bg-maroon px-6 py-3.5 text-[15px] text-white hover:bg-maroon-soft`}
+          >
+            <WhatsAppIcon className="h-4 w-4" /> {fill(t.choose, { name: p.name })}
+          </a>
+        </div>
+        <div>
+          <ul className="grid gap-3 text-[14.5px] sm:grid-cols-2 sm:gap-x-8">
+            {text.includes.map((item) => (
+              <li key={item} className="flex gap-3">
+                <Check />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 border-t border-gold/30 pt-4 text-[13.5px] text-ink-soft">{t.royalScope}</p>
+        </div>
+      </div>
+    </article>
   );
 }

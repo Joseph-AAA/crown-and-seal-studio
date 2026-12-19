@@ -59,6 +59,9 @@ export interface Content {
     choose: string;
     notIncluded: string;
     items: Record<PackageId, { summary: string; includes: string[]; notIncluded?: string[] }>;
+    /** Royal card: label above the name, and its limits/extras line. */
+    royalBadge: string;
+    royalScope: string;
     addOns: { label: string; price: string }[];
     paymentNote: string;
     preferForm: string;
@@ -99,7 +102,7 @@ const en: Content = {
   meta: {
     title: "Crown & Seal Studio · Wedding invitation websites",
     description:
-      "Wedding invitation websites that open like a letter — envelope opening, your story, venue map and online RSVP, in Burmese, English, Chinese and Malay. From RM 199.",
+      "Wedding invitation websites that open like a letter — envelope opening, your story, venue map and online RSVP, in Burmese, English, Chinese and Malay. From RM 229.",
   },
   switchTo: "မြန်မာ",
   nav: { features: "Features", demo: "Live demo", packages: "Packages", how: "How it works", faq: "FAQ" },
@@ -186,10 +189,16 @@ const en: Content = {
         includes: ["Everything in Classic", "Opening page & menu bar", "Our Story, Gallery & RSVP pages", "Dress code section", "Up to 4 languages", "3 rounds of changes", "Online for 12 months"],
       },
       premium: {
-        summary: "Custom design + your own dashboard",
-        includes: ["Everything in Signature", "Couple dashboard", "Upload & arrange your own photos", "Change theme & language yourselves", "Custom design touches", "Changes until the wedding day", "Online for 12 months"],
+        summary: "Our full design + your own dashboard",
+        includes: ["Everything in Signature", "Couple dashboard", "Upload & arrange your own photos", "Change theme & language yourselves", "Ready-made design with your photos & words", "Changes until the wedding day", "Online for 12 months"],
+      },
+      royal: {
+        summary: "Designed from scratch, just for the two of you",
+        includes: ["Everything in Premium", "Your own artwork, envelope & wax seal", "Your own layout & opening animation", "2 design ideas to choose from", "Up to 6 pages · up to 4 languages", "2 rounds of design changes", "Your own .com address for 1 year", "Online for 24 months"],
       },
     },
+    royalBadge: "Made just for you",
+    royalScope: "Ready in 2–3 weeks · no rush option · extra page RM 150 · extra feature from RM 200 · extra design round RM 100",
     addOns: [
       { label: "Extra language", price: "RM 50" },
       { label: "Rush, 48 hours (ready-made design)", price: "RM 80" },
@@ -215,7 +224,8 @@ const en: Content = {
     eyebrow: "Questions",
     title: "Good to know",
     items: [
-      { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: Essential, Classic and any ready-made design in 48 hours (RM 80); a custom design in 3–4 days (RM 150). Rush time starts once we have all your details and photos." },
+      { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: Essential, Classic and any ready-made design in 48 hours (RM 80); a custom design in 3–4 days (RM 150). Rush time starts once we have all your details and photos. Royal designs can't be rushed." },
+      { q: "What's the difference between Premium and Royal?", a: "Premium uses one of our finished designs — like Saw & Naw's — with your photos, words and colours. Royal is designed from scratch: your own artwork, envelope, seal and layout. We show you 2 design ideas, you pick one, and we refine it in up to 2 rounds. It includes up to 6 pages and 4 languages, your own .com for a year, and stays online for 24 months. Ready in 2–3 weeks." },
       { q: "Do guests need to install anything?", a: "No. It's a normal link — it opens in any phone's browser." },
       { q: "Can we change details after sharing?", a: "Yes. We update the website and the link stays the same." },
       { q: "How do we pay?", a: "Bank transfer or e-wallet. 50% to start, the rest before you share the link." },
@@ -275,7 +285,7 @@ const my: Content = {
   meta: {
     title: "Crown & Seal Studio · မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်",
     description:
-      "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 199 မှစ။",
+      "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 229 မှစ။",
   },
   switchTo: "English",
   nav: { features: "ပါဝင်သည်များ", demo: "နမူနာ", packages: "ပက်ကေ့ချ်များ", how: "လုပ်ဆောင်ပုံ", faq: "မေးခွန်းများ" },
@@ -362,10 +372,16 @@ const my: Content = {
         includes: ["Classic ပါ အားလုံး", "အဖွင့်စာမျက်နှာနှင့် မီနူးဘား", "ချစ်ခြင်းဇာတ်လမ်း၊ ဓာတ်ပုံပြခန်းနှင့် RSVP စာမျက်နှာများ", "ဝတ်စားဆင်ယင်မှု အပိုင်း", "ဘာသာစကား 4 မျိုးအထိ", "ပြင်ဆင်ချက် 3 ကြိမ်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
       },
       premium: {
-        summary: "စိတ်ကြိုက်ဒီဇိုင်း + ကိုယ်ပိုင် Dashboard",
-        includes: ["Signature ပါ အားလုံး", "Couple Dashboard", "ကိုယ်ပိုင်ဓာတ်ပုံများ တင်ပြီး စီစဉ်နိုင်", "အရောင်ပုံစံနှင့် ဘာသာစကား ကိုယ်တိုင်ပြောင်းနိုင်", "စိတ်ကြိုက် ဒီဇိုင်းပြင်ဆင်မှု", "မင်္ဂလာနေ့အထိ ပြင်ဆင်နိုင်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
+        summary: "အသင့်ဒီဇိုင်း အပြည့်အစုံ + ကိုယ်ပိုင် Dashboard",
+        includes: ["Signature ပါ အားလုံး", "Couple Dashboard", "ကိုယ်ပိုင်ဓာတ်ပုံများ တင်ပြီး စီစဉ်နိုင်", "အရောင်ပုံစံနှင့် ဘာသာစကား ကိုယ်တိုင်ပြောင်းနိုင်", "သင့်ဓာတ်ပုံနှင့် စာသားများဖြင့် အသင့်ဒီဇိုင်း", "မင်္ဂလာနေ့အထိ ပြင်ဆင်နိုင်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
+      },
+      royal: {
+        summary: "သင်တို့နှစ်ဦးအတွက်သာ အစကနေ ဒီဇိုင်းဆွဲပေးခြင်း",
+        includes: ["Premium ပါ အားလုံး", "ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်နှင့် တံဆိပ်", "ကိုယ်ပိုင် အပြင်အဆင်နှင့် အဖွင့် animation", "ရွေးချယ်ရန် ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး", "စာမျက်နှာ 6 ခုအထိ · ဘာသာစကား 4 မျိုးအထိ", "ဒီဇိုင်း ပြင်ဆင်ချက် 2 ကြိမ်", "ကိုယ်ပိုင် .com လိပ်စာ 1 နှစ်", "အွန်လိုင်းပေါ်တွင် 24 လ"],
       },
     },
+    royalBadge: "သင့်အတွက်သာ ဖန်တီးထားသည်",
+    royalScope: "2–3 ပတ်အတွင်း အဆင်သင့် · အမြန်ဝန်ဆောင်မှု မရပါ · စာမျက်နှာ အပို RM 150 · လုပ်ဆောင်ချက် အပို RM 200 မှစ · ဒီဇိုင်းပြင်ဆင်ချက် အပို RM 100",
     addOns: [
       { label: "ဘာသာစကား အပို", price: "RM 50" },
       { label: "အမြန် 48 နာရီ (အသင့်ဒီဇိုင်း)", price: "RM 80" },
@@ -391,7 +407,8 @@ const my: Content = {
     eyebrow: "မေးခွန်းများ",
     title: "သိထားသင့်တာလေးတွေ",
     items: [
-      { q: "ဘယ်လောက်ကြာမလဲ?", a: "အချက်အလက်တွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 5–7 ရက်ပါ။ ပိုမြန်ချင်ရင် အမြန်ဝန်ဆောင်မှု ထည့်ပါ — Essential၊ Classic နဲ့ အသင့်ဒီဇိုင်းတွေကို 48 နာရီ (RM 80)၊ စိတ်ကြိုက်ဒီဇိုင်းကို 3–4 ရက် (RM 150)။ အချက်အလက်နဲ့ ဓာတ်ပုံ အားလုံးရပြီးမှ အချိန် စတွက်ပါတယ်။" },
+      { q: "ဘယ်လောက်ကြာမလဲ?", a: "အချက်အလက်တွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 5–7 ရက်ပါ။ ပိုမြန်ချင်ရင် အမြန်ဝန်ဆောင်မှု ထည့်ပါ — Essential၊ Classic နဲ့ အသင့်ဒီဇိုင်းတွေကို 48 နာရီ (RM 80)၊ စိတ်ကြိုက်ဒီဇိုင်းကို 3–4 ရက် (RM 150)။ အချက်အလက်နဲ့ ဓာတ်ပုံ အားလုံးရပြီးမှ အချိန် စတွက်ပါတယ်။ Royal ဒီဇိုင်းကိုတော့ အမြန် မလုပ်ပေးနိုင်ပါ။" },
+      { q: "Premium နဲ့ Royal ဘာကွာလဲ?", a: "Premium က Saw & Naw လို ကျွန်ုပ်တို့ရဲ့ အသင့်ဒီဇိုင်းကို သင့်ဓာတ်ပုံ၊ စာသားနဲ့ အရောင်တွေနဲ့ ပြင်ပေးတာပါ။ Royal ကတော့ အစကနေ ဒီဇိုင်းဆွဲပေးတာပါ — ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်၊ တံဆိပ်နဲ့ အပြင်အဆင်။ ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး ပြပေးပြီး တစ်ခုရွေးကာ 2 ကြိမ်အထိ ပြင်ဆင်ပေးပါတယ်။ စာမျက်နှာ 6 ခု၊ ဘာသာစကား 4 မျိုးအထိ၊ ကိုယ်ပိုင် .com 1 နှစ် ပါဝင်ပြီး 24 လ အွန်လိုင်းပေါ်မှာ ရှိနေပါမယ်။ 2–3 ပတ်အတွင်း အဆင်သင့်ဖြစ်ပါတယ်။" },
       { q: "ဧည့်သည်တွေ ဘာမှ install လုပ်ရမလား?", a: "မလိုပါဘူး။ ရိုးရိုး လင့်ခ်တစ်ခုပါ — ဘယ်ဖုန်းရဲ့ browser မှာမဆို ပွင့်ပါတယ်။" },
       { q: "မျှဝေပြီးမှ အချက်အလက် ပြင်လို့ရလား?", a: "ရပါတယ်။ ဝက်ဘ်ဆိုက်ကို ပြင်ပေးပြီး လင့်ခ်ကတော့ အတူတူပဲ ရှိနေပါမယ်။" },
       { q: "ဘယ်လို ငွေပေးချေရမလဲ?", a: "ဘဏ်လွှဲ ဒါမှမဟုတ် e-wallet နဲ့ပါ။ စတင်ဖို့ 50%၊ ကျန်ငွေကို လင့်ခ် မမျှဝေခင် ပေးချေပါ။" },
