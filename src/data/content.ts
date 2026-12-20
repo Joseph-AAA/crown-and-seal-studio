@@ -213,8 +213,7 @@ const en: Content = {
     },
     addOns: [
       { label: "Extra language", price: "RM 50" },
-      { label: "Rush, 48 hours (ready-made design)", price: "RM 80" },
-      { label: "Rush, 3–4 days (custom design)", price: "RM 150" },
+      { label: "Rush, 48 hours", price: "RM 80" },
       { label: "6 more months online", price: "RM 50" },
       { label: "Your own .com address", price: "RM 99/yr" },
     ],
@@ -236,7 +235,7 @@ const en: Content = {
     eyebrow: "Questions",
     title: "Good to know",
     items: [
-      { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: Essential, Classic and any ready-made design in 48 hours (RM 80); a custom design in 3–4 days (RM 150). Rush time starts once we have all your details and photos. Royal designs can't be rushed." },
+      { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: ready in 48 hours (RM 80). Rush time starts once we have all your details and photos. Royal designs can't be rushed." },
       { q: "What's the difference between Premium and Royal?", a: "Premium uses one of our finished designs — like Saw & Naw's — with your photos, words and colours. Royal is designed from scratch: your own artwork, envelope, seal and layout. We show you 2 design ideas, you pick one, and we refine it in up to 2 rounds. It includes up to 6 pages and 4 languages, your own .com for a year, and stays online for 24 months. Ready in 2–3 weeks." },
       { q: "Do guests need to install anything?", a: "No. It's a normal link — it opens in any phone's browser." },
       { q: "Can we change details after sharing?", a: "Yes. We update the website and the link stays the same." },
@@ -406,8 +405,7 @@ const my: Content = {
     },
     addOns: [
       { label: "ဘာသာစကား အပို", price: "RM 50" },
-      { label: "အမြန် 48 နာရီ (အသင့်ဒီဇိုင်း)", price: "RM 80" },
-      { label: "အမြန် 3–4 ရက် (စိတ်ကြိုက်ဒီဇိုင်း)", price: "RM 150" },
+      { label: "အမြန် 48 နာရီ", price: "RM 80" },
       { label: "အွန်လိုင်း 6 လ ထပ်တိုး", price: "RM 50" },
       { label: "ကိုယ်ပိုင် .com လိပ်စာ", price: "RM 99/နှစ်" },
     ],
@@ -429,7 +427,7 @@ const my: Content = {
     eyebrow: "မေးခွန်းများ",
     title: "သိထားသင့်တာလေးတွေ",
     items: [
-      { q: "ဘယ်လောက်ကြာမလဲ?", a: "အချက်အလက်တွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 5–7 ရက်ပါ။ ပိုမြန်ချင်ရင် အမြန်ဝန်ဆောင်မှု ထည့်ပါ — Essential၊ Classic နဲ့ အသင့်ဒီဇိုင်းတွေကို 48 နာရီ (RM 80)၊ စိတ်ကြိုက်ဒီဇိုင်းကို 3–4 ရက် (RM 150)။ အချက်အလက်နဲ့ ဓာတ်ပုံ အားလုံးရပြီးမှ အချိန် စတွက်ပါတယ်။ Royal ဒီဇိုင်းကိုတော့ အမြန် မလုပ်ပေးနိုင်ပါ။" },
+      { q: "ဘယ်လောက်ကြာမလဲ?", a: "အချက်အလက်တွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 5–7 ရက်ပါ။ ပိုမြန်ချင်ရင် အမြန်ဝန်ဆောင်မှု ထည့်ပါ — 48 နာရီအတွင်း အဆင်သင့် (RM 80)။ အချက်အလက်နဲ့ ဓာတ်ပုံ အားလုံးရပြီးမှ အချိန် စတွက်ပါတယ်။ Royal ဒီဇိုင်းကိုတော့ အမြန် မလုပ်ပေးနိုင်ပါ။" },
       { q: "Premium နဲ့ Royal ဘာကွာလဲ?", a: "Premium က Saw & Naw လို ကျွန်ုပ်တို့ရဲ့ အသင့်ဒီဇိုင်းကို သင့်ဓာတ်ပုံ၊ စာသားနဲ့ အရောင်တွေနဲ့ ပြင်ပေးတာပါ။ Royal ကတော့ အစကနေ ဒီဇိုင်းဆွဲပေးတာပါ — ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်၊ တံဆိပ်နဲ့ အပြင်အဆင်။ ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး ပြပေးပြီး တစ်ခုရွေးကာ 2 ကြိမ်အထိ ပြင်ဆင်ပေးပါတယ်။ စာမျက်နှာ 6 ခု၊ ဘာသာစကား 4 မျိုးအထိ၊ ကိုယ်ပိုင် .com 1 နှစ် ပါဝင်ပြီး 24 လ အွန်လိုင်းပေါ်မှာ ရှိနေပါမယ်။ 2–3 ပတ်အတွင်း အဆင်သင့်ဖြစ်ပါတယ်။" },
       { q: "ဧည့်သည်တွေ ဘာမှ install လုပ်ရမလား?", a: "မလိုပါဘူး။ ရိုးရိုး လင့်ခ်တစ်ခုပါ — ဘယ်ဖုန်းရဲ့ browser မှာမဆို ပွင့်ပါတယ်။" },
       { q: "မျှဝေပြီးမှ အချက်အလက် ပြင်လို့ရလား?", a: "ရပါတယ်။ ဝက်ဘ်ဆိုက်ကို ပြင်ပေးပြီး လင့်ခ်ကတော့ အတူတူပဲ ရှိနေပါမယ်။" },
