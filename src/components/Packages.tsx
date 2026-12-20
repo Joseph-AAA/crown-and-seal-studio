@@ -1,5 +1,6 @@
-import { fill, type Content } from "@/data/content";
-import { formatPrice, packages, sectionIds, whatsappLink, type Package } from "@/data/studio";
+import Link from "next/link";
+import { fill, referPath, type Content, type Locale } from "@/data/content";
+import { formatPrice, packages, referralMax, sectionIds, whatsappLink, type Package } from "@/data/studio";
 import { buttonClass } from "./Buttons";
 import { Crown, Icon, WhatsAppIcon } from "./Icons";
 import { RoyalProcess } from "./RoyalProcess";
@@ -19,7 +20,7 @@ function Check({ dark }: { dark?: boolean }) {
   );
 }
 
-export function Packages({ c }: { c: Content }) {
+export function Packages({ c, locale }: { c: Content; locale: Locale }) {
   const t = c.packages;
   const cards = packages.filter((p) => p.id !== "royal");
   const royal = packages.find((p) => p.id === "royal");
@@ -112,6 +113,11 @@ export function Packages({ c }: { c: Content }) {
         <a href={`#${sectionIds.contact}`} className="text-gold-deep underline underline-offset-4">
           {t.sendEnquiry}
         </a>
+      </p>
+      <p className="mt-6 text-center">
+        <Link href={referPath[locale]} className="inline-block rounded-full border border-gold/40 bg-white px-5 py-2 text-[14px] text-gold-deep transition hover:border-gold hover:text-maroon">
+          ✦ {fill(c.refer.packagesNote, { maxReward: referralMax.reward })}
+        </Link>
       </p>
     </section>
   );

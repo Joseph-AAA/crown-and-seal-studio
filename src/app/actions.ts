@@ -34,6 +34,8 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   const phoneRaw = text(form, "phone", 30);
   const phone = phoneRaw.replace(/[\s\-()]/g, "");
   const message = text(form, "message", 1500);
+  // Referral code from a ?ref= link or typed in: kept if it looks like a code (the studio checks it at booking).
+  const referral = text(form, "referral", 20).toUpperCase().replace(/[^A-Z0-9]/g, "");
 
   const errors: Extract<EnquiryState, { status: "invalid" }>["errors"] = {};
   if (names.length < 2) errors.names = true;
@@ -56,6 +58,7 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
     languages: langs,
     phone,
     message: message || null,
+    referral_code: /^[A-Z0-9]{4,12}$/.test(referral) ? referral : null,
   });
   if (error) {
     console.error("[enquiry] insert failed:", error.message);

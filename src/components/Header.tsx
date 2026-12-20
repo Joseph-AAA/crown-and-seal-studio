@@ -5,7 +5,11 @@ import { WhatsAppButton } from "./Buttons";
 import { Icon } from "./Icons";
 import { Wordmark } from "./Wordmark";
 
-export function Header({ c, locale }: { c: Content; locale: Locale }) {
+/**
+ * base: on other pages (like /refer) the section links go back to the studio page ("/#packages").
+ * switchHref: where the language button goes (the same page in the other language).
+ */
+export function Header({ c, locale, base = "", switchHref }: { c: Content; locale: Locale; base?: string; switchHref?: string }) {
   const other: Locale = locale === "en" ? "my" : "en";
   const nav = [
     [sectionIds.features, c.nav.features],
@@ -18,19 +22,19 @@ export function Header({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-cream/85 backdrop-blur-md [-webkit-backdrop-filter:blur(12px)]">
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-        <a href="#top" className="shrink-0" aria-label={c.backToTop}>
+        <a href={base || "#top"} className="shrink-0" aria-label={c.backToTop}>
           <Wordmark size="md" subtitle="desktop" />
         </a>
         <nav aria-label="Sections" className="hidden items-center gap-6 text-[14.5px] text-ink-soft lg:flex">
           {nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="whitespace-nowrap transition hover:text-maroon">
+            <a key={id} href={`${base}#${id}`} className="whitespace-nowrap transition hover:text-maroon">
               {label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
           <Link
-            href={localePath[other]}
+            href={switchHref ?? localePath[other]}
             lang={other}
             hrefLang={other}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white/70 px-3 py-2 text-[13px] text-ink-soft transition hover:border-gold hover:text-maroon"

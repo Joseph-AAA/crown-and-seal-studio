@@ -1,4 +1,5 @@
-import type { Content } from "@/data/content";
+import Link from "next/link";
+import { referPath, type Content, type Locale } from "@/data/content";
 import { callLink, packages, sectionIds, studio, whatsappLink } from "@/data/studio";
 import { EnquiryForm } from "./EnquiryForm";
 import { Icon, WhatsAppIcon } from "./Icons";
@@ -52,14 +53,19 @@ export function Contact({ c }: { c: Content }) {
   );
 }
 
-export function Footer({ c }: { c: Content }) {
+export function Footer({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <footer className="bg-footer px-5 py-10 text-[14px] text-white/70 sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:justify-between md:text-left">
         <Wordmark tone="light" size="sm" />
-        <p>
-          {c.footer.tagline} · {c.footer.city}
-        </p>
+        <div className="space-y-1.5">
+          <p>
+            {c.footer.tagline} · {c.footer.city}
+          </p>
+          <Link href={referPath[locale]} className="inline-block text-gold-pale underline-offset-4 hover:text-white hover:underline">
+            ✦ {c.footer.refer}
+          </Link>
+        </div>
         <a href={whatsappLink(c.messages.general)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
           <WhatsAppIcon className="h-4 w-4" /> {c.whatsappUs}
         </a>

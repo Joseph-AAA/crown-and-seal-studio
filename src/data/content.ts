@@ -9,6 +9,7 @@ import type { LanguageCode, PackageId } from "./studio";
 export type Locale = "en" | "my";
 export const locales: Locale[] = ["en", "my"];
 export const localePath: Record<Locale, string> = { en: "/", my: "/my" };
+export const referPath: Record<Locale, string> = { en: "/refer", my: "/my/refer" };
 
 /** Replaces {key} placeholders. */
 export function fill(text: string, values: Record<string, string | number>): string {
@@ -93,11 +94,57 @@ export interface Content {
     sendOnWhatsapp: string;
     errors: { names: string; phone: string; weddingDate: string };
     /** Used to write the WhatsApp message from the form. */
-    summary: { intro: string; names: string; date: string; package: string; languages: string; message: string };
+    summary: { intro: string; names: string; date: string; package: string; languages: string; message: string; referral: string };
     languageNames: Record<LanguageCode, string>;
+    referral: string;
+    /** Shown when the visitor came from a ?ref= link: "{code}". */
+    referralBanner: string;
+    close: string;
   };
-  footer: { tagline: string; city: string };
+  footer: { tagline: string; city: string; refer: string };
+  refer: Refer;
   messages: { general: string; package: string };
+}
+
+/** The /refer page ({max}, {code}, {name}, {link} are filled in). */
+interface Refer {
+  meta: { title: string; description: string };
+  backHome: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  steps: { title: string; text: string }[];
+  tableTitle: string;
+  colPackage: string;
+  colDiscount: string;
+  colReward: string;
+  terms: string[];
+  form: {
+    title: string;
+    name: string;
+    namePlaceholder: string;
+    phone: string;
+    phoneHint: string;
+    submit: string;
+    working: string;
+    errors: { name: string; phone: string };
+    failed: string;
+    privacy: string;
+  };
+  result: {
+    newTitle: string;
+    existingTitle: string;
+    text: string;
+    download: string;
+    share: string;
+    shareWhatsapp: string;
+    copyLink: string;
+    copied: string;
+    another: string;
+  };
+  card: { gift: string; useCode: string; save: string; from: string; scan: string };
+  shareMessage: string;
+  packagesNote: string;
 }
 
 const en: Content = {
@@ -282,10 +329,71 @@ const en: Content = {
       package: "Package",
       languages: "Languages",
       message: "Message",
+      referral: "Referral code",
     },
     languageNames: { my: "Burmese", en: "English", zh: "Chinese", ms: "Malay" },
+    referral: "Referral code",
+    referralBanner: "Referral code {code} will be added to your enquiry. Mention it when you book.",
+    close: "Close",
   },
-  footer: { tagline: "Your love. Your story. Forever.", city: "Kuala Lumpur" },
+  footer: { tagline: "Your love. Your story. Forever.", city: "Kuala Lumpur", refer: "Refer a couple & earn" },
+  refer: {
+    meta: {
+      title: "Refer a couple · Crown & Seal Studio",
+      description: "Know a couple getting married? Give them up to RM {maxDiscount} off their wedding invitation website, and earn up to RM {maxReward} when they book.",
+    },
+    backHome: "← Back to Crown & Seal Studio",
+    eyebrow: "Refer & earn",
+    title: "Know a couple getting married?",
+    intro: "Share your code. They save up to RM {maxDiscount} on their wedding invitation website, and you earn up to RM {maxReward} as our thank-you when they book.",
+    steps: [
+      { title: "Get your code", text: "Enter your name and phone number below. It takes a few seconds." },
+      { title: "Share it", text: "Send your card or link to couples who are planning their wedding." },
+      { title: "They save, you earn", text: "When they book with your code and pay in full, we send you your reward." },
+    ],
+    tableTitle: "How much",
+    colPackage: "Package",
+    colDiscount: "Couple saves",
+    colReward: "You earn",
+    terms: [
+      "Amounts are on the package price; add-ons aren't included.",
+      "The couple tells us your code when they book. We check every code.",
+      "We send your reward after the couple has paid in full, by bank transfer or e-wallet. We'll contact you on the phone number you give here.",
+      "Referral discounts can't be combined with the launch offer.",
+    ],
+    form: {
+      title: "Get your referral code",
+      name: "Your name",
+      namePlaceholder: "e.g. Aung Aung",
+      phone: "Your phone number",
+      phoneHint: "We'll contact you on this number to send your reward.",
+      submit: "Generate referral code",
+      working: "Creating your code…",
+      errors: { name: "Please enter your name.", phone: "Please enter a valid phone number, e.g. 012-345 6789." },
+      failed: "Sorry, we couldn't create your code just now. Please try again in a minute, or WhatsApp us.",
+      privacy: "We keep only your name and phone number, to manage referrals and send your reward. We never share them. To have them removed, WhatsApp us.",
+    },
+    result: {
+      newTitle: "Your referral code is ready",
+      existingTitle: "Welcome back! Here's your code",
+      text: "Save your card, or share it with couples you know.",
+      download: "Download card",
+      share: "Share card",
+      shareWhatsapp: "Share on WhatsApp",
+      copyLink: "Copy link",
+      copied: "Copied ✓",
+      another: "Make a code for someone else",
+    },
+    card: {
+      gift: "A gift for your wedding",
+      useCode: "Use my referral code",
+      save: "Save up to RM {maxDiscount} on your wedding invitation website",
+      from: "from {name}",
+      scan: "Scan or visit",
+    },
+    shareMessage: "Planning your wedding? 💌 Crown & Seal Studio makes beautiful wedding invitation websites. Use my code {code} to save up to RM {maxDiscount}: {link}",
+    packagesNote: "Know a couple getting married? Refer them and earn up to RM {maxReward} →",
+  },
   messages: {
     general: "Hi Crown & Seal Studio! I'd like to know more about your wedding invitation websites.",
     package: "Hi Crown & Seal Studio! I'm interested in the {name} package ({price}).",
@@ -474,10 +582,71 @@ const my: Content = {
       package: "ပက်ကေ့ချ်",
       languages: "ဘာသာစကား",
       message: "မက်ဆေ့ချ်",
+      referral: "မိတ်ဆက်ကုဒ်",
     },
     languageNames: { my: "မြန်မာ", en: "အင်္ဂလိပ်", zh: "တရုတ်", ms: "မလေး" },
+    referral: "မိတ်ဆက်ကုဒ်",
+    referralBanner: "မိတ်ဆက်ကုဒ် {code} ကို သင့်စုံစမ်းမှုမှာ ထည့်ပေးပါမယ်။ မှာယူတဲ့အခါ ပြောပြပါ။",
+    close: "ပိတ်ရန်",
   },
-  footer: { tagline: "သင်တို့၏ အချစ်။ သင်တို့၏ ဇာတ်လမ်း။ ထာဝရ။", city: "ကွာလာလမ်ပူ" },
+  footer: { tagline: "သင်တို့၏ အချစ်။ သင်တို့၏ ဇာတ်လမ်း။ ထာဝရ။", city: "ကွာလာလမ်ပူ", refer: "မိတ်ဆက်ပြီး ဆုလာဘ်ယူပါ" },
+  refer: {
+    meta: {
+      title: "စုံတွဲ မိတ်ဆက်ပေးပါ · Crown & Seal Studio",
+      description: "လက်ထပ်မယ့် စုံတွဲ သိပါသလား? သူတို့ရဲ့ မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်မှာ RM {maxDiscount} အထိ သက်သာစေပြီး သူတို့ မှာယူတဲ့အခါ သင် RM {maxReward} အထိ ရယူပါ။",
+    },
+    backHome: "← Crown & Seal Studio သို့ ပြန်သွားရန်",
+    eyebrow: "မိတ်ဆက်ပြီး ဆုလာဘ်ယူပါ",
+    title: "လက်ထပ်မယ့် စုံတွဲ သိပါသလား?",
+    intro: "သင့်ကုဒ်ကို မျှဝေလိုက်ပါ။ သူတို့က မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်မှာ RM {maxDiscount} အထိ သက်သာပြီး၊ သူတို့ မှာယူတဲ့အခါ သင်လည်း ကျေးဇူးတင်လက်ဆောင် RM {maxReward} အထိ ရရှိပါမယ်။",
+    steps: [
+      { title: "ကုဒ် ရယူပါ", text: "အောက်မှာ နာမည်နဲ့ ဖုန်းနံပါတ် ဖြည့်လိုက်ပါ။ စက္ကန့်ပိုင်းပဲ ကြာပါတယ်။" },
+      { title: "မျှဝေပါ", text: "မင်္ဂလာပွဲ စီစဉ်နေတဲ့ စုံတွဲတွေဆီ ကတ် ဒါမှမဟုတ် လင့်ခ် ပို့ပေးပါ။" },
+      { title: "သူတို့ သက်သာ၊ သင် ရရှိ", text: "သင့်ကုဒ်နဲ့ မှာယူပြီး ငွေအပြည့် ပေးချေတဲ့အခါ သင့်ဆုလာဘ်ကို ပို့ပေးပါမယ်။" },
+    ],
+    tableTitle: "ဘယ်လောက် ရမလဲ",
+    colPackage: "ပက်ကေ့ချ်",
+    colDiscount: "စုံတွဲ သက်သာငွေ",
+    colReward: "သင် ရရှိငွေ",
+    terms: [
+      "ပက်ကေ့ချ် ဈေးနှုန်းအတွက်သာ ဖြစ်ပြီး အပိုဝန်ဆောင်မှုများ မပါဝင်ပါ။",
+      "စုံတွဲက မှာယူတဲ့အခါ သင့်ကုဒ်ကို ပြောပြရပါမယ်။ ကုဒ်တိုင်းကို စစ်ဆေးပါတယ်။",
+      "စုံတွဲက ငွေအပြည့် ပေးချေပြီးမှ ဘဏ်လွှဲ ဒါမှမဟုတ် e-wallet နဲ့ ဆုလာဘ် ပို့ပေးပါမယ်။ ဒီမှာ ပေးထားတဲ့ ဖုန်းနံပါတ်နဲ့ ဆက်သွယ်ပါမယ်။",
+      "မိတ်ဆက် လျှော့ဈေးကို စတင်ဖွင့်လှစ်ခြင်း အထူးလျှော့ဈေးနဲ့ ပေါင်းသုံးလို့ မရပါ။",
+    ],
+    form: {
+      title: "သင့်ကုဒ် ရယူရန်",
+      name: "သင့်နာမည်",
+      namePlaceholder: "ဥပမာ — အောင်အောင်",
+      phone: "သင့်ဖုန်းနံပါတ်",
+      phoneHint: "ဆုလာဘ် ပို့ဖို့ ဒီနံပါတ်နဲ့ ဆက်သွယ်ပါမယ်။",
+      submit: "ကုဒ် ထုတ်ယူမည်",
+      working: "ကုဒ် ပြုလုပ်နေသည်…",
+      errors: { name: "နာမည် ထည့်ပေးပါ။", phone: "ဖုန်းနံပါတ် မှန်မှန် ထည့်ပေးပါ၊ ဥပမာ 012-345 6789။" },
+      failed: "တောင်းပန်ပါတယ်၊ ကုဒ် မထုတ်ပေးနိုင်သေးပါ။ ခဏနေ ထပ်စမ်းကြည့်ပါ ဒါမှမဟုတ် WhatsApp ပို့ပါ။",
+      privacy: "မိတ်ဆက်မှုများ စီမံဖို့နဲ့ ဆုလာဘ် ပို့ဖို့အတွက်သာ နာမည်နဲ့ ဖုန်းနံပါတ်ကို သိမ်းထားပါတယ်။ ဘယ်သူ့ကိုမှ မမျှဝေပါ။ ဖျက်စေချင်ရင် WhatsApp ပို့ပါ။",
+    },
+    result: {
+      newTitle: "သင့်ကုဒ် အဆင်သင့်ပါ",
+      existingTitle: "ပြန်လည် ကြိုဆိုပါတယ်! ဒါက သင့်ကုဒ်ပါ",
+      text: "ကတ်ကို သိမ်းထားပါ ဒါမှမဟုတ် သိတဲ့ စုံတွဲတွေဆီ မျှဝေပါ။",
+      download: "ကတ် ဒေါင်းလုဒ်",
+      share: "ကတ် မျှဝေရန်",
+      shareWhatsapp: "WhatsApp မှာ မျှဝေရန်",
+      copyLink: "လင့်ခ် ကူးယူရန်",
+      copied: "ကူးယူပြီး ✓",
+      another: "တခြားသူအတွက် ကုဒ် ထုတ်ရန်",
+    },
+    card: {
+      gift: "သင့်မင်္ဂလာပွဲအတွက် လက်ဆောင်",
+      useCode: "ကျွန်ုပ်၏ မိတ်ဆက်ကုဒ်ကို သုံးပါ",
+      save: "မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်မှာ RM {maxDiscount} အထိ သက်သာ",
+      from: "{name} ထံမှ",
+      scan: "Scan ဖတ်ပါ ဒါမှမဟုတ် ဝင်ကြည့်ပါ",
+    },
+    shareMessage: "မင်္ဂလာပွဲ စီစဉ်နေပါသလား? 💌 Crown & Seal Studio က လှပတဲ့ မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်တွေ ဖန်တီးပေးပါတယ်။ ကျွန်ုပ်ရဲ့ ကုဒ် {code} ကို သုံးပြီး RM {maxDiscount} အထိ သက်သာလိုက်ပါ — {link}",
+    packagesNote: "လက်ထပ်မယ့် စုံတွဲ သိပါသလား? မိတ်ဆက်ပေးပြီး RM {maxReward} အထိ ရယူပါ →",
+  },
   messages: {
     general: "မင်္ဂလာပါ Crown & Seal Studio! မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်အကြောင်း သိချင်ပါတယ်။",
     package: "မင်္ဂလာပါ Crown & Seal Studio! {name} ပက်ကေ့ချ် ({price}) ကို စိတ်ဝင်စားပါတယ်။",

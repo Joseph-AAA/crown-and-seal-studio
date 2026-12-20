@@ -6,6 +6,7 @@ import { Hero } from "./Hero";
 import { Faq, HowItWorks } from "./HowItWorks";
 import { LiveDemo } from "./LiveDemo";
 import { Packages } from "./Packages";
+import { ReferralCapture } from "./ReferralCapture";
 import { Themes } from "./Themes";
 
 /** The whole studio page in one language (English at /, Burmese at /my). */
@@ -21,12 +22,13 @@ export function StudioPage({ locale }: { locale: Locale }) {
         <Features c={c} />
         <LiveDemo t={c.demo} />
         <Themes c={c} />
-        <Packages c={c} />
+        <Packages c={c} locale={locale} />
         <HowItWorks c={c} />
         <Faq c={c} />
         <Contact c={c} />
       </main>
-      <Footer c={c} />
+      <Footer c={c} locale={locale} />
+      <ReferralCapture label={c.form.referral} banner={c.form.referralBanner} close={c.form.close} />
     </div>
   );
 }

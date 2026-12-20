@@ -90,27 +90,42 @@ export interface Package {
   /** "from RM …" for packages priced per project. */
   priceFrom?: boolean;
   popular?: boolean;
+  /** Referral: what the couple saves and what the person who referred them earns (RM, package price only). */
+  referral: { discount: number; reward: number };
   designs: Design[];
 }
 
 export const packages: Package[] = [
-  { id: "essential", name: "Essential", price: 229, designs: [] },
-  { id: "classic", name: "Classic", price: 399, designs: [] },
+  { id: "essential", name: "Essential", price: 229, referral: { discount: 10, reward: 20 }, designs: [] },
+  { id: "classic", name: "Classic", price: 399, referral: { discount: 20, reward: 30 }, designs: [] },
   {
     id: "signature",
     name: "Signature",
     price: 699,
     popular: true,
+    referral: { discount: 40, reward: 50 },
     designs: [{ name: "Royal Envelope", image: "/images/demo/phone-opening.jpg", demoUrl: demo.url }],
   },
-  { id: "premium", name: "Premium", price: 899, designs: [] },
+  { id: "premium", name: "Premium", price: 899, referral: { discount: 50, reward: 60 }, designs: [] },
   /** Made from scratch for one couple; shown as a wide card under the other four. */
-  { id: "royal", name: "Royal", price: 1499, priceFrom: true, designs: [] },
+  { id: "royal", name: "Royal", price: 1499, priceFrom: true, referral: { discount: 70, reward: 100 }, designs: [] },
 ];
 
 /** "1,499" — prices are written the same way in every language. */
 export function formatPrice(price: number): string {
   return price.toLocaleString("en-US");
+}
+
+/** Biggest referral amounts, for "save up to RM 70" / "earn up to RM 100". */
+export const referralMax = {
+  discount: Math.max(...packages.map((p) => p.referral.discount)),
+  reward: Math.max(...packages.map((p) => p.referral.reward)),
+};
+
+/** Referral codes look like CS7KQ2 (no 0/O, 1/I/L to avoid mix-ups). */
+export const REFERRAL_CODE = /^CS[A-HJKMNP-Z2-9]{4}$/;
+export function referralLink(code: string, locale: "en" | "my"): string {
+  return `${studio.url}${locale === "my" ? "/my" : "/"}?ref=${code}`;
 }
 
 export const sectionIds = { features: "features", demo: "demo", packages: "packages", how: "how", faq: "faq", contact: "contact" };

@@ -1,9 +1,10 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { sendEnquiry, type EnquiryState } from "@/app/actions";
 import type { Content } from "@/data/content";
 import { languages, whatsappLink } from "@/data/studio";
+import { readReferral } from "@/lib/referral";
 import { WhatsAppButton } from "./Buttons";
 import { Icon } from "./Icons";
 
@@ -27,6 +28,7 @@ function summarise(d: FormData, t: FormText, packageOptions: PackageOption[]): s
     pkg && `${s.package}: ${pkg}`,
     langs.length > 0 && `${s.languages}: ${langs.join(", ")}`,
     d.get("message") && `${s.message}: ${d.get("message")}`,
+    d.get("referral") && `${s.referral}: ${String(d.get("referral")).toUpperCase()}`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -44,6 +46,12 @@ export function EnquiryForm({
   const packageOptions: PackageOption[] = [...packageNames.map((p) => ({ id: p.id, label: p.name })), { id: "not-sure", label: t.notSure }];
   const [state, action, pending] = useActionState<EnquiryState, FormData>(sendEnquiry, { status: "idle" });
   const [summary, setSummary] = useState("");
+  // Filled in when the visitor came from someone's referral link (they can also type a code).
+  const [referral, setReferral] = useState("");
+  useEffect(() => {
+    const code = readReferral();
+    if (code) setReferral(code);
+  }, []);
   const errors = state.status === "invalid" ? state.errors : {};
 
   if (state.status === "sent") {
@@ -135,6 +143,12 @@ export function EnquiryForm({
       <label className="mt-6 block text-[13.5px] font-medium text-ink">
         {t.message} <span className="font-normal text-ink-soft">{t.optional}</span>
         <textarea name="message" rows={3} maxLength={1500} placeholder={t.messagePlaceholder} className={`${field} resize-y`} />
+      </label>
+
+      <label className="mt-6 block text-[13.5px] font-medium text-ink">
+        {t.referral} <span className="font-normal text-ink-soft">{t.optional}</span>
+        <input name="referral" value={referral} onChange={(e) => setReferral(e.target.value)} maxLength={12} placeholder="CS…" autoComplete="off"
+          className={`${field} uppercase tracking-[0.12em] placeholder:normal-case placeholder:tracking-normal`} lang="en" />
       </label>
 
       {/* Honeypot for bots — hidden from people and screen readers. */}
