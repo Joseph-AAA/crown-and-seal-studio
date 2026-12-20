@@ -2,6 +2,7 @@ import { fill, type Content } from "@/data/content";
 import { formatPrice, packages, sectionIds, whatsappLink, type Package } from "@/data/studio";
 import { buttonClass } from "./Buttons";
 import { Crown, Icon, WhatsAppIcon } from "./Icons";
+import { RoyalProcess } from "./RoyalProcess";
 import { SectionHeading } from "./SectionHeading";
 
 /** "RM 899", or "from RM 1,499" in the page's language (for the WhatsApp message). */
@@ -157,6 +158,7 @@ function RoyalCard({ p, c }: { p: Package; c: Content }) {
           <p className="mt-6 border-t border-gold/30 pt-4 text-[13.5px] text-ink-soft">{t.royalScope}</p>
         </div>
       </div>
+      <RoyalProcess t={t.royalProcess} />
     </article>
   );
 }

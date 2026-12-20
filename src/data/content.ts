@@ -62,6 +62,8 @@ export interface Content {
     /** Royal card: label above the name, and its limits/extras line. */
     royalBadge: string;
     royalScope: string;
+    /** Royal card: mood board → design → finished site, shown with Saw & Naw's real pictures. */
+    royalProcess: { title: string; steps: { title: string; text: string }[]; seeFinished: string; example: string };
     addOns: { label: string; price: string }[];
     paymentNote: string;
     preferForm: string;
@@ -199,6 +201,16 @@ const en: Content = {
     },
     royalBadge: "Made just for you",
     royalScope: "Ready in 2–3 weeks · no rush option · extra page RM 150 · extra feature from RM 200 · extra design round RM 100",
+    royalProcess: {
+      title: "How we make a Royal invitation",
+      steps: [
+        { title: "Your style", text: "We start from your colours, flowers and the feeling you love." },
+        { title: "The design", text: "We plan every page and the opening, just for the two of you." },
+        { title: "Your invitation", text: "Built, tested on every phone, and ready to share." },
+      ],
+      seeFinished: "See the finished site ↗",
+      example: "Shown: how we made Saw & Naw's invitation",
+    },
     addOns: [
       { label: "Extra language", price: "RM 50" },
       { label: "Rush, 48 hours (ready-made design)", price: "RM 80" },
@@ -382,6 +394,16 @@ const my: Content = {
     },
     royalBadge: "သင့်အတွက်သာ ဖန်တီးထားသည်",
     royalScope: "2–3 ပတ်အတွင်း အဆင်သင့် · အမြန်ဝန်ဆောင်မှု မရပါ · စာမျက်နှာ အပို RM 150 · လုပ်ဆောင်ချက် အပို RM 200 မှစ · ဒီဇိုင်းပြင်ဆင်ချက် အပို RM 100",
+    royalProcess: {
+      title: "Royal ဖိတ်စာကို ဖန်တီးပုံ",
+      steps: [
+        { title: "သင့်စတိုင်", text: "သင်နှစ်သက်တဲ့ အရောင်၊ ပန်းနဲ့ ခံစားချက်ကနေ စတင်ပါတယ်။" },
+        { title: "ဒီဇိုင်း", text: "စာမျက်နှာတိုင်းနဲ့ အဖွင့်ကို သင်တို့နှစ်ဦးအတွက်သာ စီစဉ်ဆွဲပါတယ်။" },
+        { title: "သင့်ဖိတ်စာ", text: "တည်ဆောက်ပြီး ဖုန်းတိုင်းမှာ စမ်းသပ်ကာ မျှဝေဖို့ အဆင်သင့်။" },
+      ],
+      seeFinished: "ပြီးဆုံးသွားတဲ့ ဆိုက်ကို ကြည့်ရန် ↗",
+      example: "ဥပမာ — Saw & Naw ၏ ဖိတ်စာကို ဖန်တီးခဲ့ပုံ",
+    },
     addOns: [
       { label: "ဘာသာစကား အပို", price: "RM 50" },
       { label: "အမြန် 48 နာရီ (အသင့်ဒီဇိုင်း)", price: "RM 80" },
