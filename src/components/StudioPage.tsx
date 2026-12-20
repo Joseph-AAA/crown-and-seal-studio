@@ -6,6 +6,7 @@ import { Hero } from "./Hero";
 import { Faq, HowItWorks } from "./HowItWorks";
 import { LiveDemo } from "./LiveDemo";
 import { Packages } from "./Packages";
+import { ReferBar } from "./ReferBar";
 import { ReferralCapture } from "./ReferralCapture";
 import { Themes } from "./Themes";
 
@@ -15,6 +16,7 @@ export function StudioPage({ locale }: { locale: Locale }) {
   return (
     // lang on the wrapper so screen readers and the Burmese font rules know the page language.
     <div lang={locale}>
+      <ReferBar c={c} locale={locale} />
       <Header c={c} locale={locale} />
       <main>
         <Hero c={c} />

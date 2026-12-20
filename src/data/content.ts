@@ -145,6 +145,9 @@ interface Refer {
   card: { gift: string; useCode: string; save: string; from: string; scan: string };
   shareMessage: string;
   packagesNote: string;
+  /** Thin bar at the very top of the studio page: long (tablet/desktop) and short (phones). */
+  topBar: string;
+  topBarShort: string;
 }
 
 const en: Content = {
@@ -393,6 +396,8 @@ const en: Content = {
     },
     shareMessage: "Planning your wedding? 💌 Crown & Seal Studio makes beautiful wedding invitation websites. Use my code {code} to save up to RM {maxDiscount}: {link}",
     packagesNote: "Know a couple getting married? Refer them and earn up to RM {maxReward} →",
+    topBar: "Know a couple getting married? Refer & earn up to RM {maxReward}",
+    topBarShort: "Refer a couple & earn up to RM {maxReward}",
   },
   messages: {
     general: "Hi Crown & Seal Studio! I'd like to know more about your wedding invitation websites.",
@@ -646,6 +651,8 @@ const my: Content = {
     },
     shareMessage: "မင်္ဂလာပွဲ စီစဉ်နေပါသလား? 💌 Crown & Seal Studio က လှပတဲ့ မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်တွေ ဖန်တီးပေးပါတယ်။ ကျွန်ုပ်ရဲ့ ကုဒ် {code} ကို သုံးပြီး RM {maxDiscount} အထိ သက်သာလိုက်ပါ — {link}",
     packagesNote: "လက်ထပ်မယ့် စုံတွဲ သိပါသလား? မိတ်ဆက်ပေးပြီး RM {maxReward} အထိ ရယူပါ →",
+    topBar: "လက်ထပ်မယ့် စုံတွဲ သိပါသလား? မိတ်ဆက်ပြီး RM {maxReward} အထိ ရယူပါ",
+    topBarShort: "စုံတွဲ မိတ်ဆက်ပြီး RM {maxReward} အထိ ရယူပါ",
   },
   messages: {
     general: "မင်္ဂလာပါ Crown & Seal Studio! မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်အကြောင်း သိချင်ပါတယ်။",
