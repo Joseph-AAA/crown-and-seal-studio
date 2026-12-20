@@ -359,7 +359,7 @@ const en: Content = {
       "Amounts are on the package price; add-ons aren't included.",
       "The couple tells us your code when they book. We check every code.",
       "We send your reward after the couple has paid in full, by bank transfer or e-wallet. We'll contact you on the phone number you give here.",
-      "Referral discounts can't be combined with the launch offer.",
+      "For our first 5 couples: choose either the 20% launch offer or the referral discount, not both.",
     ],
     form: {
       title: "Get your referral code",
@@ -612,7 +612,7 @@ const my: Content = {
       "ပက်ကေ့ချ် ဈေးနှုန်းအတွက်သာ ဖြစ်ပြီး အပိုဝန်ဆောင်မှုများ မပါဝင်ပါ။",
       "စုံတွဲက မှာယူတဲ့အခါ သင့်ကုဒ်ကို ပြောပြရပါမယ်။ ကုဒ်တိုင်းကို စစ်ဆေးပါတယ်။",
       "စုံတွဲက ငွေအပြည့် ပေးချေပြီးမှ ဘဏ်လွှဲ ဒါမှမဟုတ် e-wallet နဲ့ ဆုလာဘ် ပို့ပေးပါမယ်။ ဒီမှာ ပေးထားတဲ့ ဖုန်းနံပါတ်နဲ့ ဆက်သွယ်ပါမယ်။",
-      "မိတ်ဆက် လျှော့ဈေးကို စတင်ဖွင့်လှစ်ခြင်း အထူးလျှော့ဈေးနဲ့ ပေါင်းသုံးလို့ မရပါ။",
+      "ပထမဆုံး စုံတွဲ 5 တွဲအတွက် — 20% အထူးလျှော့ဈေး ဒါမှမဟုတ် မိတ်ဆက် လျှော့ဈေး နှစ်ခုထဲက တစ်ခုကိုသာ ရွေးနိုင်ပါတယ်။",
     ],
     form: {
       title: "သင့်ကုဒ် ရယူရန်",
