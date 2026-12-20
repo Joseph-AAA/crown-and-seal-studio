@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "generate:shots": "node scripts/capture-demo-shots.mjs",
-    "generate:qr": "node scripts/generate-qr.mjs"
+    "generate:qr": "node scripts/generate-qr.mjs",
+    "generate:og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
