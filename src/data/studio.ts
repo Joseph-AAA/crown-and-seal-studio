@@ -30,7 +30,7 @@ export const callLink = `tel:+${contact.phone}`;
  * Link-preview pictures (public/og/og-<locale>.jpg, made by `npm run generate:og`).
  * Bump the version whenever they change, so WhatsApp/Facebook fetch the new one.
  */
-export const OG_VERSION = 1;
+export const OG_VERSION = 2;
 export function ogImage(locale: "en" | "my", alt: string) {
   return { url: `/og/og-${locale}.jpg?v=${OG_VERSION}`, width: 1200, height: 630, alt };
 }

@@ -57,10 +57,10 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <footer className="bg-footer px-5 py-10 text-[14px] text-white/70 sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:justify-between md:text-left">
-        <Wordmark tone="light" size="sm" />
+        <Wordmark tone="light" size="sm" centerOnPhone />
         <div className="space-y-1.5">
           <p>
-            {c.footer.tagline} · {c.footer.city}
+            {c.footer.tagline} · <span className="whitespace-nowrap">{c.footer.city}</span>
           </p>
           <Link href={referPath[locale]} className="inline-block text-gold-pale underline-offset-4 hover:text-white hover:underline">
             ✦ {c.footer.refer}

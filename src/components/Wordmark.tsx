@@ -2,7 +2,7 @@ import { studio } from "@/data/studio";
 import { Crown } from "./Icons";
 
 /** "Crown & Seal" with the small crown above an italic gold ampersand (the chosen logo). */
-export function Wordmark({ tone = "dark", size = "md", subtitle = true }: { tone?: "dark" | "light"; size?: "sm" | "md" | "lg"; /** "desktop": hidden on phones, where the header is tight. */ subtitle?: boolean | "desktop" }) {
+export function Wordmark({ tone = "dark", size = "md", subtitle = true, centerOnPhone = false }: { tone?: "dark" | "light"; size?: "sm" | "md" | "lg"; /** "desktop": hidden on phones, where the header is tight. */ subtitle?: boolean | "desktop"; /** Centre the name over the subtitle below md (footer). */ centerOnPhone?: boolean }) {
   const [first, second] = studio.wordmark;
   const word = tone === "dark" ? "text-maroon" : "text-[#fbf3e8]";
   const sub = tone === "dark" ? "text-gold-deep" : "text-gold-pale/80";
@@ -13,7 +13,7 @@ export function Wordmark({ tone = "dark", size = "md", subtitle = true }: { tone
   }[size];
 
   return (
-    <span className="inline-flex flex-col items-start leading-none">
+    <span className={`inline-flex flex-col items-start leading-none ${centerOnPhone ? "max-md:items-center" : ""}`}>
       <span className={`flex items-baseline gap-[0.16em] font-display font-medium ${s.word} ${word}`} role="img" aria-label={studio.name}>
         <span aria-hidden="true">{first}</span>
         <span className={`relative italic font-semibold text-gold ${s.amp}`} aria-hidden="true">

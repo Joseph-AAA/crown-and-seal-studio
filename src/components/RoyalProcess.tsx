@@ -65,7 +65,6 @@ function MoodBoard() {
         <p className="mt-[3cqw] font-display text-[13cqw] leading-none text-[#829477]/70">Aa</p>
         <p className="mt-[1.5cqw] whitespace-nowrap text-[3.2cqw] uppercase tracking-[0.12em] text-[#5f7559]/70">Cormorant · Pinyon</p>
       </div>
-      <span className="absolute left-[44%] top-[3%] h-[5cqw] w-[13cqw] rotate-6 bg-[#e9dcc4]/80" aria-hidden="true" />
     </div>
   );
 }
@@ -101,7 +100,9 @@ function DesignSketch() {
         <path d={`M${px + 16} ${py + 180}l${(pw - 32) / 2} 50 ${(pw - 32) / 2}-50`} stroke={line} strokeWidth="1.2" />
         <path d={`M${px + 16} ${py + 266}l40-30M${px + pw - 16} ${py + 266}l-40-30`} stroke={line} strokeWidth="1" strokeDasharray="3 3" />
         <circle cx={px + pw / 2} cy={py + 230} r="12" stroke={gold} strokeWidth="1.6" fill="#fbf6ec" />
-        <text x={px + pw / 2} y={py + 234} textAnchor="middle" fontSize="9" fill={gold} fontFamily="serif" fontStyle="italic">S&amp;N</text>
+        <text x={px + pw / 2 - 5.6} y={py + 233} textAnchor="middle" fontSize="8.5" fill={gold} fontFamily="serif" fontStyle="italic">N</text>
+        <path d={`M${px + pw / 2} ${py + 224.5}v9.5M${px + pw / 2 - 2} ${py + 227.5}h4`} stroke={gold} strokeWidth="1" />
+        <text x={px + pw / 2 + 5.8} y={py + 233} textAnchor="middle" fontSize="8.5" fill={gold} fontFamily="serif" fontStyle="italic">K</text>
         {/* open button */}
         <rect x={px + 28} y={py + 280} width={pw - 56} height="20" rx="10" stroke={gold} strokeWidth="1.4" />
         <path d={`M${px + 58} ${py + 290}h44`} stroke={gold} strokeWidth="2" />
