@@ -23,7 +23,7 @@ const text = {
     title: "မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်များ",
     script: "",
     points: "စာအိတ်ဖွင့်ခြင်း · အွန်လိုင်း RSVP · ခန်းမမြေပုံ",
-    price: `<b>RM 229</b> မှစ`,
+    price: `<b>RM 229</b> မှ စတင်၍`,
   },
 };
 
@@ -44,7 +44,7 @@ const page = (lang, t) => `<!doctype html><html lang="${lang}"><head><meta chars
   .langs { margin-top: 18px; display: flex; gap: 10px; font-size: 19px; }
   .langs span { border: 1px solid rgb(226 189 127 / .5); border-radius: 99px; padding: 5px 16px; color: #f3dfbb; }
   .price { margin-top: 30px; font-size: 26px; color: #f3dfbb; }
-  .price b { font: 500 46px/1 "Cormorant Garamond", serif; color: #fff; }
+  .price b { font: 500 46px/1 "Cormorant Garamond", serif; font-variant-numeric: lining-nums; color: #fff; }
   .phone { position: absolute; right: 96px; top: 50px; height: 530px; aspect-ratio: 9 / 19.5; border: 9px solid #15100f; border-radius: 40px;
     background: #15100f; transform: rotate(4deg); box-shadow: 0 40px 70px -20px rgb(0 0 0 / .7), 0 0 0 1.5px rgb(201 160 99 / .5); overflow: hidden; }
   .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 31px; }
