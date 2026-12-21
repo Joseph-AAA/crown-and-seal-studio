@@ -56,8 +56,10 @@ export function Contact({ c }: { c: Content }) {
 export function Footer({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <footer className="bg-footer px-5 py-10 text-[14px] text-white/70 sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:flex-row md:justify-between md:text-left">
-        <Wordmark tone="light" size="sm" centerOnPhone />
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 text-center md:grid md:grid-cols-[1fr_auto_1fr]">
+        <div className="md:justify-self-start">
+          <Wordmark tone="light" size="sm" centerOnPhone />
+        </div>
         <div className="space-y-1.5">
           <p>
             {c.footer.tagline} · <span className="whitespace-nowrap">{c.footer.city}</span>
@@ -66,7 +68,7 @@ export function Footer({ c, locale }: { c: Content; locale: Locale }) {
             ✦ {c.footer.refer}
           </Link>
         </div>
-        <a href={whatsappLink(c.messages.general)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
+        <a href={whatsappLink(c.messages.general)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white md:justify-self-end">
           <WhatsAppIcon className="h-4 w-4" /> {c.whatsappUs}
         </a>
       </div>
