@@ -4,7 +4,7 @@ import { demo } from "@/data/studio";
 
 /**
  * "How we make a Royal invitation": mood board → design sketch → finished site.
- * Every picture comes from the real Saw & Naw project (public/images/royal is cut
+ * Every picture comes from the real Nyi & Kelister project (public/images/royal is cut
  * from the live site; the sketch is the same layout drawn as lines).
  */
 export function RoyalProcess({ t }: { t: Content["packages"]["royalProcess"] }) {
@@ -41,7 +41,7 @@ export function RoyalProcess({ t }: { t: Content["packages"]["royalProcess"] }) 
 
 const tile = "@container relative aspect-[4/5] w-full";
 
-/** ① Mood board: Saw & Naw's real blossoms, seal, colours and fonts. */
+/** ① Mood board: Nyi & Kelister's real blossoms, seal, colours and fonts. */
 function MoodBoard() {
   const sage = ["#5f7559", "#829477", "#b7c7a8", "#f2f3ec"];
   return (
@@ -60,16 +60,16 @@ function MoodBoard() {
       </figure>
       <div className="absolute bottom-[8%] left-[6%] w-[44%] text-[#40533f]">
         <p className="whitespace-nowrap font-display text-[8cqw] italic leading-none">
-          Saw <span className="font-script not-italic text-[#829477]">&amp;</span> Naw
+          Nyi <span className="font-script not-italic text-[#829477]">&amp;</span> Kelister
         </p>
-        <p className="mt-[3cqw] font-display text-[13cqw] leading-none text-[#829477]/70">Aa</p>
+        <p className="mt-[7cqw] font-display text-[13cqw] leading-none text-[#829477]/70">Aa</p>
         <p className="mt-[1.5cqw] whitespace-nowrap text-[3.2cqw] uppercase tracking-[0.12em] text-[#5f7559]/70">Cormorant · Pinyon</p>
       </div>
     </div>
   );
 }
 
-/** ② The design: the Saw & Naw opening page drawn as a line sketch. */
+/** ② The design: the Nyi & Kelister opening page drawn as a line sketch. */
 function DesignSketch() {
   const line = "#b9b2a6";
   const gold = "#b98a4c";
@@ -128,7 +128,7 @@ function DesignSketch() {
   );
 }
 
-/** ③ The finished Saw & Naw invitation on a phone. */
+/** ③ The finished Nyi & Kelister invitation on a phone. */
 function FinishedPhone() {
   return (
     <div className={`${tile} grid place-items-center bg-[linear-gradient(160deg,#8fa583,#5f7559)]`}>

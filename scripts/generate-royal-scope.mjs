@@ -62,7 +62,7 @@ const text = {
   my: {
     title: "Royal ပက်ကေ့ချ်",
     subtitle: "သင်တို့နှစ်ဦးအတွက်သာ အစကနေ ဒီဇိုင်းဆွဲပေးမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်",
-    price: `<b>RM 1,499</b> မှစ`,
+    price: `<b>RM 1,499</b> မှ စတင်၍`,
     preparedFor: "စုံတွဲအမည်",
     weddingDate: "မင်္ဂလာနေ့",
     agreedPrice: "သဘောတူဈေးနှုန်း",
@@ -95,7 +95,7 @@ const text = {
     extrasTitle: "အပိုဝန်ဆောင်မှုများ",
     extras: [
       ["စာမျက်နှာ အပို", "RM 150"],
-      ["လုပ်ဆောင်ချက် အပို (ဥပမာ — ဒုတိယ အခမ်းအနား၊ လက်ဆောင်အချက်အလက်)", "RM 200 မှစ"],
+      ["လုပ်ဆောင်ချက် အပို (ဥပမာ — ဒုတိယ အခမ်းအနား၊ လက်ဆောင်အချက်အလက်)", "RM 200 မှ စတင်၍"],
       ["ဒီဇိုင်းပြင်ဆင်ချက် အပို 1 ကြိမ်", "RM 100"],
       ["ဘာသာစကား အပို", "RM 50"],
       ["အွန်လိုင်း 6 လ ထပ်တိုး", "RM 50"],
@@ -121,6 +121,7 @@ const html = (lang, t) => `<!doctype html><html lang="${lang}"><head><meta chars
 <style>
   @page { size: A4; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { font-variant-numeric: lining-nums !important; } /* the font: shorthand resets it otherwise */
   body { width: 210mm; height: 297mm; overflow: hidden; background: #fbf6ef; color: #3a2a2c;
     font: 10pt/1.45 Jost, "Noto Sans Myanmar", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   [lang=my] body { font-size: 9pt; line-height: 1.6; }

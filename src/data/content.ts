@@ -63,7 +63,7 @@ export interface Content {
     /** Royal card: label above the name, and its limits/extras line. */
     royalBadge: string;
     royalScope: string;
-    /** Royal card: mood board → design → finished site, shown with Saw & Naw's real pictures. */
+    /** Royal card: mood board → design → finished site, shown with Nyi & Kelister's real pictures. */
     royalProcess: { title: string; steps: { title: string; text: string }[]; seeFinished: string; example: string };
     addOns: { label: string; price: string }[];
     paymentNote: string;
@@ -259,7 +259,7 @@ const en: Content = {
         { title: "Your invitation", text: "Built, tested on every phone, and ready to share." },
       ],
       seeFinished: "See the finished site ↗",
-      example: "Shown: how we made Saw & Naw's invitation",
+      example: "Shown: how we made Nyi & Kelister's invitation",
     },
     addOns: [
       { label: "Extra language", price: "RM 50" },
@@ -286,7 +286,7 @@ const en: Content = {
     title: "Good to know",
     items: [
       { q: "How long does it take?", a: "Usually 5–7 days after we receive your details. Need it sooner? Add rush: ready in 48 hours (RM 80). Rush time starts once we have all your details and photos. Royal designs can't be rushed." },
-      { q: "What's the difference between Premium and Royal?", a: "Premium uses one of our finished designs — like Saw & Naw's — with your photos, words and colours. Royal is designed from scratch: your own artwork, envelope, seal and layout. We show you 2 design ideas, you pick one, and we refine it in up to 2 rounds. It includes up to 6 pages and 4 languages, your own .com for a year, and stays online for 24 months. Ready in 2–3 weeks." },
+      { q: "What's the difference between Premium and Royal?", a: "Premium uses one of our finished designs — like Nyi & Kelister's — with your photos, words and colours. Royal is designed from scratch: your own artwork, envelope, seal and layout. We show you 2 design ideas, you pick one, and we refine it in up to 2 rounds. It includes up to 6 pages and 4 languages, your own .com for a year, and stays online for 24 months. Ready in 2–3 weeks." },
       { q: "Do guests need to install anything?", a: "No. It's a normal link — it opens in any phone's browser." },
       { q: "Can we change details after sharing?", a: "Yes. We update the website and the link stays the same." },
       { q: "How do we pay?", a: "Bank transfer or e-wallet. 50% to start, the rest before you share the link." },
@@ -409,7 +409,7 @@ const my: Content = {
   meta: {
     title: "Crown & Seal Studio · မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်",
     description:
-      "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 229 မှစ။",
+      "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 229 မှ စတင်ပါတယ်။",
   },
   switchTo: "English",
   nav: { features: "ပါဝင်သည်များ", demo: "နမူနာ", packages: "ပက်ကေ့ချ်များ", how: "လုပ်ဆောင်ပုံ", faq: "မေးခွန်းများ" },
@@ -477,7 +477,7 @@ const my: Content = {
     launchOffer: "စတင်ဖွင့်လှစ်ခြင်း အထူးလျှော့ဈေး — ပထမဆုံး စုံတွဲ 5 တွဲအတွက် 20% လျှော့",
     mostPopular: "လူကြိုက်အများဆုံး",
     fromBefore: "",
-    fromAfter: "မှစ",
+    fromAfter: "မှ စတင်၍",
     choose: "{name} ရွေးမည်",
     notIncluded: "မပါဝင်ပါ:",
     items: {
@@ -505,7 +505,7 @@ const my: Content = {
       },
     },
     royalBadge: "သင့်အတွက်သာ ဖန်တီးထားသည်",
-    royalScope: "2–3 ပတ်အတွင်း အဆင်သင့် · အမြန်ဝန်ဆောင်မှု မရပါ · စာမျက်နှာ အပို RM 150 · လုပ်ဆောင်ချက် အပို RM 200 မှစ · ဒီဇိုင်းပြင်ဆင်ချက် အပို RM 100",
+    royalScope: "2–3 ပတ်အတွင်း အဆင်သင့် · အမြန်ဝန်ဆောင်မှု မရပါ · စာမျက်နှာ အပို RM 150 · လုပ်ဆောင်ချက် အပို RM 200 မှ စတင်၍ · ဒီဇိုင်းပြင်ဆင်ချက် အပို RM 100",
     royalProcess: {
       title: "Royal ဖိတ်စာကို ဖန်တီးပုံ",
       steps: [
@@ -514,7 +514,7 @@ const my: Content = {
         { title: "သင့်ဖိတ်စာ", text: "တည်ဆောက်ပြီး ဖုန်းတိုင်းမှာ စမ်းသပ်ကာ မျှဝေဖို့ အဆင်သင့်။" },
       ],
       seeFinished: "ပြီးဆုံးသွားတဲ့ ဆိုက်ကို ကြည့်ရန် ↗",
-      example: "ဥပမာ — Saw & Naw ၏ ဖိတ်စာကို ဖန်တီးခဲ့ပုံ",
+      example: "ဥပမာ — Nyi & Kelister ၏ ဖိတ်စာကို ဖန်တီးခဲ့ပုံ",
     },
     addOns: [
       { label: "ဘာသာစကား အပို", price: "RM 50" },
@@ -541,7 +541,7 @@ const my: Content = {
     title: "သိထားသင့်တာလေးတွေ",
     items: [
       { q: "ဘယ်လောက်ကြာမလဲ?", a: "အချက်အလက်တွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 5–7 ရက်ပါ။ ပိုမြန်ချင်ရင် အမြန်ဝန်ဆောင်မှု ထည့်ပါ — 48 နာရီအတွင်း အဆင်သင့် (RM 80)။ အချက်အလက်နဲ့ ဓာတ်ပုံ အားလုံးရပြီးမှ အချိန် စတွက်ပါတယ်။ Royal ဒီဇိုင်းကိုတော့ အမြန် မလုပ်ပေးနိုင်ပါ။" },
-      { q: "Premium နဲ့ Royal ဘာကွာလဲ?", a: "Premium က Saw & Naw လို ကျွန်ုပ်တို့ရဲ့ အသင့်ဒီဇိုင်းကို သင့်ဓာတ်ပုံ၊ စာသားနဲ့ အရောင်တွေနဲ့ ပြင်ပေးတာပါ။ Royal ကတော့ အစကနေ ဒီဇိုင်းဆွဲပေးတာပါ — ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်၊ တံဆိပ်နဲ့ အပြင်အဆင်။ ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး ပြပေးပြီး တစ်ခုရွေးကာ 2 ကြိမ်အထိ ပြင်ဆင်ပေးပါတယ်။ စာမျက်နှာ 6 ခု၊ ဘာသာစကား 4 မျိုးအထိ၊ ကိုယ်ပိုင် .com 1 နှစ် ပါဝင်ပြီး 24 လ အွန်လိုင်းပေါ်မှာ ရှိနေပါမယ်။ 2–3 ပတ်အတွင်း အဆင်သင့်ဖြစ်ပါတယ်။" },
+      { q: "Premium နဲ့ Royal ဘာကွာလဲ?", a: "Premium က Nyi & Kelister လို ကျွန်ုပ်တို့ရဲ့ အသင့်ဒီဇိုင်းကို သင့်ဓာတ်ပုံ၊ စာသားနဲ့ အရောင်တွေနဲ့ ပြင်ပေးတာပါ။ Royal ကတော့ အစကနေ ဒီဇိုင်းဆွဲပေးတာပါ — ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်၊ တံဆိပ်နဲ့ အပြင်အဆင်။ ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး ပြပေးပြီး တစ်ခုရွေးကာ 2 ကြိမ်အထိ ပြင်ဆင်ပေးပါတယ်။ စာမျက်နှာ 6 ခု၊ ဘာသာစကား 4 မျိုးအထိ၊ ကိုယ်ပိုင် .com 1 နှစ် ပါဝင်ပြီး 24 လ အွန်လိုင်းပေါ်မှာ ရှိနေပါမယ်။ 2–3 ပတ်အတွင်း အဆင်သင့်ဖြစ်ပါတယ်။" },
       { q: "ဧည့်သည်တွေ ဘာမှ install လုပ်ရမလား?", a: "မလိုပါဘူး။ ရိုးရိုး လင့်ခ်တစ်ခုပါ — ဘယ်ဖုန်းရဲ့ browser မှာမဆို ပွင့်ပါတယ်။" },
       { q: "မျှဝေပြီးမှ အချက်အလက် ပြင်လို့ရလား?", a: "ရပါတယ်။ ဝက်ဘ်ဆိုက်ကို ပြင်ပေးပြီး လင့်ခ်ကတော့ အတူတူပဲ ရှိနေပါမယ်။" },
       { q: "ဘယ်လို ငွေပေးချေရမလဲ?", a: "ဘဏ်လွှဲ ဒါမှမဟုတ် e-wallet နဲ့ပါ။ စတင်ဖို့ 50%၊ ကျန်ငွေကို လင့်ခ် မမျှဝေခင် ပေးချေပါ။" },
