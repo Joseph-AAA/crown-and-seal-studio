@@ -2,6 +2,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { languages, packages } from "@/data/studio";
+import { emailEnquiry } from "@/lib/enquiryEmail";
 
 export type EnquiryState =
   | { status: "idle" }
@@ -43,26 +44,33 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   if (weddingDate && !/^\d{4}-\d{2}-\d{2}$/.test(weddingDate)) errors.weddingDate = true;
   if (Object.keys(errors).length) return { status: "invalid", errors };
 
+  const packageId = PACKAGE_IDS.has(pkg) ? pkg : "not-sure";
+  const referralCode = /^[A-Z0-9]{4,12}$/.test(referral) ? referral : "";
+  const enquiry = { names, weddingDate, package: packageId, languages: langs, phone, message, referral: referralCode };
+  // If saving fails, the email alone still reaches the studio, so the enquiry isn't lost.
+  const emailOnly = async (): Promise<EnquiryState> => ({ status: (await emailEnquiry(enquiry, false)) ? "sent" : "failed" });
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
-    console.warn("[enquiry] Supabase is not configured; the visitor was offered WhatsApp instead.");
-    return { status: "failed" };
+    console.warn("[enquiry] Supabase is not configured.");
+    return emailOnly();
   }
 
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const { error } = await db.from("studio_enquiries").insert({
     names,
     wedding_date: weddingDate || null,
-    package: PACKAGE_IDS.has(pkg) ? pkg : "not-sure",
+    package: packageId,
     languages: langs,
     phone,
     message: message || null,
-    referral_code: /^[A-Z0-9]{4,12}$/.test(referral) ? referral : null,
+    referral_code: referralCode || null,
   });
   if (error) {
     console.error("[enquiry] insert failed:", error.message);
-    return { status: "failed" };
+    return emailOnly();
   }
+  await emailEnquiry(enquiry, true);
   return { status: "sent" };
 }
