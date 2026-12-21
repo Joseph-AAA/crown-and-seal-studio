@@ -43,6 +43,8 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  /* Cormorant's default figures are old-style (3, 4, 7, 9 hang below the line). */
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
 }
 
