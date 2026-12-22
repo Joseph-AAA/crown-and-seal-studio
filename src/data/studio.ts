@@ -151,6 +151,16 @@ export const packages: Package[] = [
         sample: true,
         colours: lisuColours,
       },
+      {
+        id: "lisu-hkakabo-razi",
+        name: "Hkakabo Razi",
+        tradition: { en: "Lisu · painted mountain, with the drawn couple", my: "လီဆူ · ခါကာဘိုရာဇီ တောင် ပန်းချီ၊ စုံတွဲ ပုံဆွဲပါဝင်" },
+        image: "/images/designs/classic-putao-cover.jpg",
+        insideImage: "/images/designs/classic-putao-inside.jpg",
+        demoUrl: "https://classic-putao.crownandsealstudio.com",
+        sample: true,
+        colours: lisuColours,
+      },
     ],
   },
   {
