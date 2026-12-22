@@ -76,6 +76,12 @@ function DesignCard({ d, p, locale }: { d: Design; p: Package; locale: Locale })
           <p className="w-fit rounded-full bg-gold-pale/70 px-3.5 py-1 text-[13px] text-gold-deep">{d.tradition[locale]}</p>
         )}
         <h2 lang="en" className="mt-3 font-display text-[2.3rem] leading-tight text-maroon">{d.name}</h2>
+        {d.includes && (
+          <p className="mt-3 flex gap-2 text-[15px] leading-relaxed text-ink-soft">
+            <span aria-hidden="true" className="text-gold-deep">✓</span>
+            {d.includes[locale]}
+          </p>
+        )}
 
         {d.colours && d.colours.length > 0 && (
           <div className="mt-6">

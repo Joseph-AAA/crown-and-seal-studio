@@ -87,6 +87,8 @@ export interface Design {
   name: string;
   /** The culture the design draws on, in each language, e.g. Lisu. */
   tradition?: { en: string; my: string };
+  /** Optional line under the name: what this package adds, in each language. */
+  includes?: { en: string; my: string };
   /** Screenshots in /public/images/designs/, phone-shaped (390×845): the cover, and inside after opening. */
   image: string;
   insideImage?: string;
@@ -115,6 +117,12 @@ const lisuColours: DesignColour[] = [
   { name: "Festival Stripes", swatches: ["#e7dbc2", "#c8232c", "#f0b429", "#2e8b57"] },
   { name: "Red Headdress", swatches: ["#c41e2a", "#1a1315", "#fbf4ec", "#e8782a"] },
 ];
+
+/** Shown on the Classic design cards: what Classic adds over Essential. */
+const classicIncludes = {
+  en: "Includes online RSVP, a private guest list, a photo gallery and 2 languages.",
+  my: "အွန်လိုင်း RSVP၊ ကိုယ်ပိုင် ဧည့်သည်စာရင်း၊ ဓာတ်ပုံပြခန်းနှင့် ဘာသာစကား ၂ မျိုး ပါဝင်ပါသည်။",
+};
 
 export const packages: Package[] = [
   {
@@ -145,6 +153,7 @@ export const packages: Package[] = [
         id: "lisu-woven-border-couple",
         name: "Lisu Woven Border",
         tradition: { en: "Lisu · with the drawn couple", my: "လီဆူ · စုံတွဲ ပုံဆွဲပါဝင်" },
+        includes: classicIncludes,
         image: "/images/designs/classic-lisu-cover.jpg",
         insideImage: "/images/designs/classic-lisu-inside.jpg",
         demoUrl: "https://classic-lisu.crownandsealstudio.com",
@@ -155,6 +164,7 @@ export const packages: Package[] = [
         id: "lisu-hkakabo-razi",
         name: "Hkakabo Razi",
         tradition: { en: "Lisu · painted Hkakabo Razi mountain", my: "လီဆူ · ခါကာဘိုရာဇီ တောင် ပန်းချီ" },
+        includes: classicIncludes,
         image: "/images/designs/classic-putao-cover.jpg",
         insideImage: "/images/designs/classic-putao-inside.jpg",
         demoUrl: "https://classic-putao.crownandsealstudio.com",
