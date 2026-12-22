@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fill, referPath, type Content, type Locale } from "@/data/content";
+import { designsPath, fill, referPath, type Content, type Locale } from "@/data/content";
 import { formatPrice, packages, referralMax, sectionIds, whatsappLink, type Package } from "@/data/studio";
 import { buttonClass } from "./Buttons";
 import { Crown, Icon, WhatsAppIcon } from "./Icons";
@@ -7,7 +7,7 @@ import { RoyalProcess } from "./RoyalProcess";
 import { SectionHeading } from "./SectionHeading";
 
 /** "RM 899", or "from RM 1,499" in the page's language (for the WhatsApp message). */
-function priceLabel(p: Package, t: Content["packages"]): string {
+export function priceLabel(p: Package, t: Content["packages"]): string {
   const rm = `RM ${formatPrice(p.price)}`;
   return p.priceFrom ? [t.fromBefore, rm, t.fromAfter].filter(Boolean).join(" ") : rm;
 }
@@ -93,6 +93,16 @@ export function Packages({ c, locale }: { c: Content; locale: Locale }) {
               >
                 <WhatsAppIcon className="h-4 w-4" /> {fill(t.choose, { name: p.name })}
               </a>
+              {p.designs.length > 0 && (
+                <Link
+                  href={designsPath(locale, p.id)}
+                  className={`mt-3 rounded-full py-2 text-center text-[14.5px] underline underline-offset-4 transition ${
+                    dark ? "text-gold-pale decoration-gold-pale/50 hover:text-white" : "text-gold-deep decoration-gold/50 hover:text-maroon"
+                  }`}
+                >
+                  {t.viewSample} →
+                </Link>
+              )}
             </article>
           );
         })}

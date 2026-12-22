@@ -70,16 +70,30 @@ export const themes = [
 
 export type PackageId = "essential" | "classic" | "signature" | "premium" | "royal";
 
+/** One colour choice of a design: its name (a product name, not translated) and 4 colour dots. */
+export interface DesignColour {
+  name: string;
+  swatches: string[];
+}
+
 /**
  * A finished design customers can preview inside a package.
- * Add one entry to a package's `designs` when a new template is ready
- * (the design cards section is switched on once packages have designs).
+ * Add one entry to a package's `designs` when a new template is ready: the
+ * package card then gets a "View sample" link to /designs/<package>.
  */
 export interface Design {
+  id: string;
+  /** Brand name, the same in every language. */
   name: string;
-  /** Screenshot in /public/images/designs/, phone-shaped (9:19.5). */
+  /** The culture the design draws on, in each language, e.g. Lisu. */
+  tradition?: { en: string; my: string };
+  /** Screenshots in /public/images/designs/, phone-shaped (390×845): the cover, and inside after opening. */
   image: string;
+  insideImage?: string;
   demoUrl: string;
+  /** The demo couple is made up (not a real couple's invitation). */
+  sample?: boolean;
+  colours?: DesignColour[];
 }
 
 /** Package names are brand names (same in every language); what's included is in content.ts. */
@@ -96,7 +110,28 @@ export interface Package {
 }
 
 export const packages: Package[] = [
-  { id: "essential", name: "Essential", price: 229, referral: { discount: 10, reward: 20 }, designs: [] },
+  {
+    id: "essential",
+    name: "Essential",
+    price: 229,
+    referral: { discount: 10, reward: 20 },
+    designs: [
+      {
+        id: "lisu-woven-border",
+        name: "Lisu Woven Border",
+        tradition: { en: "Lisu", my: "လီဆူ" },
+        image: "/images/designs/essential-lisu-cover.jpg",
+        insideImage: "/images/designs/essential-lisu-inside.jpg",
+        demoUrl: "https://essential-lisu.crownandsealstudio.com",
+        sample: true,
+        colours: [
+          { name: "Wedding Blue", swatches: ["#9fb3e3", "#1b2033", "#c0262f", "#cdd1da"] },
+          { name: "Festival Stripes", swatches: ["#e7dbc2", "#c8232c", "#f0b429", "#2e8b57"] },
+          { name: "Red Headdress", swatches: ["#c41e2a", "#1a1315", "#fbf4ec", "#e8782a"] },
+        ],
+      },
+    ],
+  },
   { id: "classic", name: "Classic", price: 399, referral: { discount: 20, reward: 30 }, designs: [] },
   {
     id: "signature",
@@ -104,7 +139,7 @@ export const packages: Package[] = [
     price: 699,
     popular: true,
     referral: { discount: 40, reward: 50 },
-    designs: [{ name: "Royal Envelope", image: "/images/demo/phone-opening.jpg", demoUrl: demo.url }],
+    designs: [{ id: "royal-envelope", name: "Royal Envelope", image: "/images/demo/phone-opening.jpg", demoUrl: demo.url }],
   },
   { id: "premium", name: "Premium", price: 899, referral: { discount: 50, reward: 60 }, designs: [] },
   /** Made from scratch for one couple; shown as a wide card under the other four. */

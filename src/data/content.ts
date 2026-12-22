@@ -10,6 +10,10 @@ export type Locale = "en" | "my";
 export const locales: Locale[] = ["en", "my"];
 export const localePath: Record<Locale, string> = { en: "/", my: "/my" };
 export const referPath: Record<Locale, string> = { en: "/refer", my: "/my/refer" };
+/** The design cards page of one package: /designs/essential, /my/designs/essential. */
+export function designsPath(locale: Locale, pkg: PackageId): string {
+  return `${locale === "my" ? "/my" : ""}/designs/${pkg}`;
+}
 
 /** Replaces {key} placeholders. */
 export function fill(text: string, values: Record<string, string | number>): string {
@@ -58,6 +62,8 @@ export interface Content {
     fromBefore: string;
     fromAfter: string;
     choose: string;
+    /** Link under "Choose" on packages that have designs to preview. */
+    viewSample: string;
     notIncluded: string;
     items: Record<PackageId, { summary: string; includes: string[]; notIncluded?: string[] }>;
     /** Royal card: label above the name, and its limits/extras line. */
@@ -103,7 +109,24 @@ export interface Content {
   };
   footer: { tagline: string; city: string; refer: string };
   refer: Refer;
-  messages: { general: string; package: string };
+  designs: Designs;
+  messages: { general: string; package: string; design: string };
+}
+
+/** The /designs/<package> page ({package}, {price}, {design} are filled in). */
+interface Designs {
+  meta: { title: string; description: string };
+  backHome: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  colours: string;
+  viewLive: string;
+  choose: string;
+  sampleNote: string;
+  altCover: string;
+  altInside: string;
+  compare: string;
 }
 
 /** The /refer page ({max}, {code}, {name}, {link} are filled in). */
@@ -224,6 +247,7 @@ const en: Content = {
     fromBefore: "from",
     fromAfter: "",
     choose: "Choose {name}",
+    viewSample: "View sample",
     notIncluded: "Not included:",
     items: {
       essential: {
@@ -399,9 +423,27 @@ const en: Content = {
     topBar: "Know a couple getting married? Refer & earn up to RM {maxReward}",
     topBarShort: "Refer a couple & earn up to RM {maxReward}",
   },
+  designs: {
+    meta: {
+      title: "{package} designs · Crown & Seal Studio",
+      description: "Wedding invitation designs in the {package} package (RM {price}). Open a live sample, try the colours, then choose yours on WhatsApp.",
+    },
+    backHome: "← Back to Crown & Seal Studio",
+    eyebrow: "{package} package · RM {price}",
+    title: "Choose your design",
+    intro: "Open the live sample on your phone and try the colours. The design stays the same; we put in your names, date, venue and words.",
+    colours: "Colours",
+    viewLive: "View live sample",
+    choose: "Choose this design",
+    sampleNote: "Sample couple: the names and details are made up.",
+    altCover: "{design}: the envelope cover",
+    altInside: "{design}: inside the invitation",
+    compare: "Compare all packages",
+  },
   messages: {
     general: "Hi Crown & Seal Studio! I'd like to know more about your wedding invitation websites.",
     package: "Hi Crown & Seal Studio! I'm interested in the {name} package ({price}).",
+    design: "Hi Crown & Seal Studio! I'd like the {name} package ({price}) with the {design} design.",
   },
 };
 
@@ -479,6 +521,7 @@ const my: Content = {
     fromBefore: "",
     fromAfter: "မှ စတင်၍",
     choose: "{name} ရွေးမည်",
+    viewSample: "နမူနာ ကြည့်ရန်",
     notIncluded: "မပါဝင်ပါ:",
     items: {
       essential: {
@@ -654,9 +697,27 @@ const my: Content = {
     topBar: "လက်ထပ်မယ့် စုံတွဲ သိပါသလား? မိတ်ဆက်ပြီး RM {maxReward} အထိ ရယူပါ",
     topBarShort: "စုံတွဲ မိတ်ဆက်ပြီး RM {maxReward} အထိ ရယူပါ",
   },
+  designs: {
+    meta: {
+      title: "{package} ဒီဇိုင်းများ · Crown & Seal Studio",
+      description: "{package} ပက်ကေ့ချ် (RM {price}) ရဲ့ မင်္ဂလာဖိတ်စာ ဒီဇိုင်းများ။ နမူနာကို ဖွင့်ကြည့်ပြီး အရောင်တွေ စမ်းကြည့်ပါ၊ ပြီးရင် WhatsApp မှာ ရွေးချယ်ပါ။",
+    },
+    backHome: "← Crown & Seal Studio သို့ ပြန်သွားရန်",
+    eyebrow: "{package} ပက်ကေ့ချ် · RM {price}",
+    title: "သင့်ဒီဇိုင်းကို ရွေးပါ",
+    intro: "နမူနာကို ဖုန်းမှာ ဖွင့်ပြီး အရောင်တွေ စမ်းကြည့်ပါ။ ဒီဇိုင်းက ဒီအတိုင်းပဲဖြစ်ပြီး သင့်နာမည်၊ ရက်စွဲ၊ နေရာနဲ့ စကားလုံးတွေကို ထည့်ပေးပါမယ်။",
+    colours: "အရောင်များ",
+    viewLive: "နမူနာ ဖွင့်ကြည့်ရန်",
+    choose: "ဒီဒီဇိုင်း ရွေးမည်",
+    sampleNote: "နမူနာ စုံတွဲပါ — နာမည်နဲ့ အသေးစိတ်တွေက စိတ်ကူးယဉ်ပါ။",
+    altCover: "{design}: စာအိတ် မျက်နှာဖုံး",
+    altInside: "{design}: ဖိတ်စာ အတွင်းပိုင်း",
+    compare: "ပက်ကေ့ချ် အားလုံး နှိုင်းယှဉ်ကြည့်ရန်",
+  },
   messages: {
     general: "မင်္ဂလာပါ Crown & Seal Studio! မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်အကြောင်း သိချင်ပါတယ်။",
     package: "မင်္ဂလာပါ Crown & Seal Studio! {name} ပက်ကေ့ချ် ({price}) ကို စိတ်ဝင်စားပါတယ်။",
+    design: "မင်္ဂလာပါ Crown & Seal Studio! {name} ပက်ကေ့ချ် ({price}) ကို {design} ဒီဇိုင်းနဲ့ လိုချင်ပါတယ်။",
   },
 };
 
