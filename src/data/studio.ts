@@ -109,6 +109,13 @@ export interface Package {
   designs: Design[];
 }
 
+/** The three Lisu colour themes of the Woven Border design (as in the essential-invitation project). */
+const lisuColours: DesignColour[] = [
+  { name: "Wedding Blue", swatches: ["#9fb3e3", "#1b2033", "#c0262f", "#cdd1da"] },
+  { name: "Festival Stripes", swatches: ["#e7dbc2", "#c8232c", "#f0b429", "#2e8b57"] },
+  { name: "Red Headdress", swatches: ["#c41e2a", "#1a1315", "#fbf4ec", "#e8782a"] },
+];
+
 export const packages: Package[] = [
   {
     id: "essential",
@@ -124,15 +131,28 @@ export const packages: Package[] = [
         insideImage: "/images/designs/essential-lisu-inside.jpg",
         demoUrl: "https://essential-lisu.crownandsealstudio.com",
         sample: true,
-        colours: [
-          { name: "Wedding Blue", swatches: ["#9fb3e3", "#1b2033", "#c0262f", "#cdd1da"] },
-          { name: "Festival Stripes", swatches: ["#e7dbc2", "#c8232c", "#f0b429", "#2e8b57"] },
-          { name: "Red Headdress", swatches: ["#c41e2a", "#1a1315", "#fbf4ec", "#e8782a"] },
-        ],
+        colours: lisuColours,
       },
     ],
   },
-  { id: "classic", name: "Classic", price: 399, referral: { discount: 20, reward: 30 }, designs: [] },
+  {
+    id: "classic",
+    name: "Classic",
+    price: 399,
+    referral: { discount: 20, reward: 30 },
+    designs: [
+      {
+        id: "lisu-woven-border-couple",
+        name: "Lisu Woven Border",
+        tradition: { en: "Lisu · with the drawn couple", my: "လီဆူ · စုံတွဲ ပုံဆွဲပါဝင်" },
+        image: "/images/designs/classic-lisu-cover.jpg",
+        insideImage: "/images/designs/classic-lisu-inside.jpg",
+        demoUrl: "https://classic-lisu.crownandsealstudio.com",
+        sample: true,
+        colours: lisuColours,
+      },
+    ],
+  },
   {
     id: "signature",
     name: "Signature",
