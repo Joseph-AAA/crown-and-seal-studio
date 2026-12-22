@@ -159,8 +159,19 @@ export const packages: Package[] = [
     price: 699,
     popular: true,
     referral: { discount: 40, reward: 50 },
-    /** The Signature sample (3D-look Lisu design) is still to be made. */
-    designs: [],
+    /** The Signature sample: the Lisu design with the 3D-look scene, menu pages and 4 languages. */
+    designs: [
+      {
+        id: "lisu-woven-border-3d",
+        name: "Lisu Woven Border",
+        tradition: { en: "Lisu · 3D-look scene", my: "လီဆူ · 3D ပုံစံ မြင်ကွင်း" },
+        image: "/images/designs/signature-lisu-cover.jpg",
+        insideImage: "/images/designs/signature-lisu-inside.jpg",
+        demoUrl: "https://signature-lisu.crownandsealstudio.com",
+        sample: true,
+        colours: lisuColours,
+      },
+    ],
   },
   {
     id: "premium",
