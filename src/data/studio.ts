@@ -154,7 +154,7 @@ export const packages: Package[] = [
       {
         id: "lisu-hkakabo-razi",
         name: "Hkakabo Razi",
-        tradition: { en: "Lisu · painted mountain, with the drawn couple", my: "လီဆူ · ခါကာဘိုရာဇီ တောင် ပန်းချီ၊ စုံတွဲ ပုံဆွဲပါဝင်" },
+        tradition: { en: "Lisu · painted Hkakabo Razi mountain", my: "လီဆူ · ခါကာဘိုရာဇီ တောင် ပန်းချီ" },
         image: "/images/designs/classic-putao-cover.jpg",
         insideImage: "/images/designs/classic-putao-inside.jpg",
         demoUrl: "https://classic-putao.crownandsealstudio.com",
