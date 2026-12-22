@@ -14,7 +14,12 @@ npm run dev        # http://localhost:3000
 - **All wording (English + Burmese)** → `src/data/content.ts` (English page `/`, Burmese page `/my`)
 - **Prices, contact number, colour themes, demo** → `src/data/studio.ts`
   The phone number is never shown on the page; buttons only link to WhatsApp / call.
-- **Design previews per package** (later) → add entries to each package's `designs` list in the same file.
+- **Design cards per package** (`/designs/<package>`, and the "View sample" link on the package card)
+  → add an entry to that package's `designs` list in `src/data/studio.ts` (name, live sample link,
+  colours) and two phone screenshots (390×845) in `public/images/designs/`. The page itself is
+  `src/components/DesignsPage.tsx`.
+- **Each section's look** → one file per section in `src/components/` (Hero, Features, LiveDemo,
+  Packages, Themes, HowItWorks, Contact = footer, Header). Colours and fonts: `src/app/globals.css`.
 - **Demo screenshots** → `npm run generate:shots` (re-captures the live S&N site), `npm run generate:qr`.
 
 ## Enquiry form
