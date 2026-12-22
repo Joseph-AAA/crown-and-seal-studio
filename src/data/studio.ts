@@ -159,9 +159,17 @@ export const packages: Package[] = [
     price: 699,
     popular: true,
     referral: { discount: 40, reward: 50 },
+    /** The Signature sample (3D-look Lisu design) is still to be made. */
+    designs: [],
+  },
+  {
+    id: "premium",
+    name: "Premium",
+    price: 899,
+    referral: { discount: 50, reward: 60 },
+    /** Nyi & Kelister's real invitation (shared with their permission): a finished design with the couple's photos and dashboard. */
     designs: [{ id: "royal-envelope", name: "Royal Envelope", image: "/images/demo/phone-opening.jpg", demoUrl: demo.url }],
   },
-  { id: "premium", name: "Premium", price: 899, referral: { discount: 50, reward: 60 }, designs: [] },
   /** Made from scratch for one couple; shown as a wide card under the other four. */
   { id: "royal", name: "Royal", price: 1499, priceFrom: true, referral: { discount: 70, reward: 100 }, designs: [] },
 ];
