@@ -6,6 +6,7 @@ import { Hero } from "./Hero";
 import { Faq, HowItWorks } from "./HowItWorks";
 import { LiveDemo } from "./LiveDemo";
 import { Packages } from "./Packages";
+import { PreWedding } from "./PreWedding";
 import { ReferBar } from "./ReferBar";
 import { ReferralCapture } from "./ReferralCapture";
 import { Themes } from "./Themes";
@@ -26,6 +27,7 @@ export function StudioPage({ locale }: { locale: Locale }) {
         <Themes c={c} />
         <Packages c={c} locale={locale} />
         <HowItWorks c={c} />
+        <PreWedding c={c} />
         <Faq c={c} />
         <Contact c={c} />
       </main>

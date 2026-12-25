@@ -4,7 +4,7 @@
  * Brand names (Crown & Seal Studio, package names, theme names) stay in English.
  * `{name}`-style placeholders are filled in by `fill()`.
  */
-import type { LanguageCode, PackageId } from "./studio";
+import type { LanguageCode, PackageId, PhotoPackId } from "./studio";
 
 export type Locale = "en" | "my";
 export const locales: Locale[] = ["en", "my"];
@@ -29,7 +29,7 @@ export interface Content {
   meta: { title: string; description: string };
   /** Label of the link that switches to the other language. */
   switchTo: string;
-  nav: { features: string; demo: string; packages: string; how: string; faq: string };
+  nav: { features: string; demo: string; packages: string; prewedding: string; how: string; faq: string };
   whatsappUs: string;
   callUs: string;
   backToTop: string;
@@ -75,6 +75,22 @@ export interface Content {
     paymentNote: string;
     preferForm: string;
     sendEnquiry: string;
+  };
+  /** Pre-wedding photos, a separate service ({n}, {name}, {price} are filled in). */
+  prewedding: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    note: string;
+    galleryLabel: string;
+    alts: Record<string, string>;
+    steps: Item[];
+    packsTitle: string;
+    photos: string;
+    packs: Record<PhotoPackId, string[]>;
+    allPacks: string;
+    order: string;
+    message: string;
   };
   how: { eyebrow: string; title: string; steps: Item[] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
@@ -180,7 +196,7 @@ const en: Content = {
       "Wedding invitation websites that open like a letter — envelope opening, your story, venue map and online RSVP, in Burmese, English, Chinese and Malay. From RM 229.",
   },
   switchTo: "မြန်မာ",
-  nav: { features: "Features", demo: "Live demo", packages: "Packages", how: "How it works", faq: "FAQ" },
+  nav: { features: "Features", demo: "Live demo", packages: "Packages", prewedding: "Pre-wedding", how: "How it works", faq: "FAQ" },
   whatsappUs: "WhatsApp us",
   callUs: "Call us",
   backToTop: "Crown & Seal Studio — back to top",
@@ -294,6 +310,36 @@ const en: Content = {
     paymentNote: "50% deposit to start · balance before your link goes to guests · ready in 5–7 days",
     preferForm: "Prefer a form?",
     sendEnquiry: "Send an enquiry ↓",
+  },
+  prewedding: {
+    eyebrow: "New · Pre-wedding photos",
+    title: "Pre-wedding photos, without the photoshoot",
+    text: "Send us a few clear photos of you both. We create beautiful pre-wedding portraits: by a lake, in the city, in traditional dress or a white gown, for a fraction of a photographer's price.",
+    note: "Digitally created from your own photos. No photographer, no travel, no shoot day.",
+    galleryLabel: "Sample photos",
+    alts: {
+      redGown: "Sample: the bride in a deep red gown and the groom in navy by a lake",
+      dance: "Sample: the couple in Lisu dress dancing under a big tree",
+      courtyard: "Sample: the couple in a suit and a white gown in a sunlit courtyard",
+      sunset: "Sample: the couple embracing by a lake at sunset",
+      lakeside: "Sample: the couple in Lisu dress on a lakeside promenade at sunset",
+      twinTowers: "Sample: the couple in Lisu dress in front of the Petronas Twin Towers at dusk",
+    },
+    steps: [
+      { title: "Send your photos", text: "A few clear photos of each of you: your face, and one full length." },
+      { title: "Choose your style", text: "Traditional dress or gown and suit; a lake, the city or a garden." },
+      { title: "Receive your photos", text: "High-resolution photos, ready for your invitation, prints and social media." },
+    ],
+    packsTitle: "Choose a pack",
+    photos: "{n} photos",
+    packs: {
+      mini: ["A sweet set for your invitation"],
+      story: ["Enough for a full invitation gallery"],
+      album: ["A background or outfit theme of your choice"],
+    },
+    allPacks: "Every pack: high-resolution files for print and social media.",
+    order: "Order on WhatsApp",
+    message: "Hi Crown & Seal Studio! I'm interested in pre-wedding photos: the {name} pack ({n} photos, {price}).",
   },
   how: {
     eyebrow: "How it works",
@@ -454,7 +500,7 @@ const my: Content = {
       "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 229 မှ စတင်ပါတယ်။",
   },
   switchTo: "English",
-  nav: { features: "ပါဝင်သည်များ", demo: "နမူနာ", packages: "ပက်ကေ့ချ်များ", how: "လုပ်ဆောင်ပုံ", faq: "မေးခွန်းများ" },
+  nav: { features: "ပါဝင်သည်များ", demo: "နမူနာ", packages: "ပက်ကေ့ချ်များ", prewedding: "Pre-wedding", how: "လုပ်ဆောင်ပုံ", faq: "မေးခွန်းများ" },
   whatsappUs: "WhatsApp ပို့ရန်",
   callUs: "ဖုန်းခေါ်ရန်",
   backToTop: "Crown & Seal Studio — အပေါ်ဆုံးသို့",
@@ -568,6 +614,36 @@ const my: Content = {
     paymentNote: "စတင်ရန် 50% စရံ · ဧည့်သည်များဆီ လင့်ခ်မပို့မီ ကျန်ငွေ · 5–7 ရက်အတွင်း အဆင်သင့်",
     preferForm: "ဖောင်နဲ့ ပို့ချင်ပါသလား?",
     sendEnquiry: "စုံစမ်းမေးမြန်းရန် ↓",
+  },
+  prewedding: {
+    eyebrow: "အသစ် · Pre-wedding ဓာတ်ပုံ",
+    title: "ဓာတ်ပုံရိုက်စရာ မလိုတဲ့ Pre-wedding ဓာတ်ပုံများ",
+    text: "သင်တို့နှစ်ယောက်ရဲ့ ကြည်လင်တဲ့ ဓာတ်ပုံ အနည်းငယ် ပို့ပေးပါ။ ကန်ဘေး၊ မြို့ပြ၊ ရိုးရာဝတ်စုံ ဒါမှမဟုတ် ဂါဝန်ဖြူနဲ့ လှပတဲ့ Pre-wedding ဓာတ်ပုံတွေကို ဓာတ်ပုံဆရာ ဈေးနှုန်းထက် အများကြီး သက်သာစွာ ဖန်တီးပေးပါမယ်။",
+    note: "သင်တို့ရဲ့ ကိုယ်ပိုင်ဓာတ်ပုံများမှ ဒီဂျစ်တယ်နည်းဖြင့် ဖန်တီးထားပါသည်။ ဓာတ်ပုံဆရာ၊ ခရီးသွားခြင်း၊ ရိုက်ကူးရက် မလိုပါ။",
+    galleryLabel: "နမူနာ ဓာတ်ပုံများ",
+    alts: {
+      redGown: "နမူနာ: ကန်ဘေးတွင် အနီရောင်ဂါဝန်ဝတ် သတို့သမီးနှင့် သတို့သား",
+      dance: "နမူနာ: သစ်ပင်ကြီးအောက်တွင် လီဆူ ရိုးရာဝတ်စုံဖြင့် ကခုန်နေသော စုံတွဲ",
+      courtyard: "နမူနာ: နေရောင်ထိုးသော ခြံဝင်းထဲတွင် ဝတ်စုံနှင့် ဂါဝန်ဖြူဝတ် စုံတွဲ",
+      sunset: "နမူနာ: နေဝင်ချိန် ကန်ဘေးတွင် ဖက်ထားသော စုံတွဲ",
+      lakeside: "နမူနာ: နေဝင်ချိန် ကန်ဘေးလမ်းပေါ်တွင် လီဆူ ရိုးရာဝတ်စုံဖြင့် စုံတွဲ",
+      twinTowers: "နမူနာ: ညနေခင်း ပီထရိုနာစ် မျှော်စင်အမွှာရှေ့တွင် လီဆူ ရိုးရာဝတ်စုံဖြင့် စုံတွဲ",
+    },
+    steps: [
+      { title: "ဓာတ်ပုံ ပို့ပါ", text: "တစ်ယောက်ချင်းစီရဲ့ မျက်နှာပေါ်တဲ့ပုံနဲ့ တစ်ကိုယ်လုံးပေါ်တဲ့ပုံ အနည်းငယ်။" },
+      { title: "စတိုင် ရွေးပါ", text: "ရိုးရာဝတ်စုံ ဒါမှမဟုတ် ဂါဝန်နဲ့ ဝတ်စုံ၊ ကန်ဘေး၊ မြို့ပြ ဒါမှမဟုတ် ဥယျာဉ်။" },
+      { title: "ဓာတ်ပုံ လက်ခံပါ", text: "ဖိတ်စာ၊ ပုံနှိပ်ခြင်းနဲ့ ဆိုရှယ်မီဒီယာအတွက် အသင့်ဖြစ်တဲ့ ကြည်လင်ပြတ်သားသော ဓာတ်ပုံများ။" },
+    ],
+    packsTitle: "ပက်ကေ့ချ် ရွေးပါ",
+    photos: "ဓာတ်ပုံ {n} ပုံ",
+    packs: {
+      mini: ["ဖိတ်စာအတွက် ချစ်စရာ ဓာတ်ပုံအစုလေး"],
+      story: ["ဖိတ်စာ ဓာတ်ပုံပြခန်း အပြည့်အတွက် လုံလောက်"],
+      album: ["သင်ကြိုက်တဲ့ နောက်ခံ ဒါမှမဟုတ် ဝတ်စုံ ပုံစံ တစ်မျိုး"],
+    },
+    allPacks: "ပက်ကေ့ချ်တိုင်း: ပုံနှိပ်ခြင်းနဲ့ ဆိုရှယ်မီဒီယာအတွက် ကြည်လင်ပြတ်သားသော ဖိုင်များ။",
+    order: "WhatsApp မှ မှာယူရန်",
+    message: "မင်္ဂလာပါ Crown & Seal Studio! Pre-wedding ဓာတ်ပုံ {name} ပက်ကေ့ချ် (ဓာတ်ပုံ {n} ပုံ၊ {price}) ကို စိတ်ဝင်စားပါတယ်။",
   },
   how: {
     eyebrow: "လုပ်ဆောင်ပုံ",

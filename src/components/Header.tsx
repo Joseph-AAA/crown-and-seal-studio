@@ -16,6 +16,7 @@ export function Header({ c, locale, base = "", switchHref }: { c: Content; local
     [sectionIds.demo, c.nav.demo],
     [sectionIds.packages, c.nav.packages],
     [sectionIds.how, c.nav.how],
+    [sectionIds.prewedding, c.nav.prewedding],
     [sectionIds.faq, c.nav.faq],
   ] as const;
 
@@ -25,7 +26,7 @@ export function Header({ c, locale, base = "", switchHref }: { c: Content; local
         <a href={base || "#top"} className="shrink-0" aria-label={c.backToTop}>
           <Wordmark size="md" subtitle="desktop" />
         </a>
-        <nav aria-label="Sections" className="hidden items-center gap-6 text-[14.5px] text-ink-soft lg:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-4 text-[14.5px] xl:gap-6 text-ink-soft lg:flex">
           {nav.map(([id, label]) => (
             <a key={id} href={`${base}#${id}`} className="whitespace-nowrap transition hover:text-maroon">
               {label}

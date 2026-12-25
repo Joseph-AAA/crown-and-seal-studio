@@ -222,4 +222,25 @@ export function referralLink(code: string, locale: "en" | "my"): string {
   return `${studio.url}${locale === "my" ? "/my" : "/"}?ref=${code}`;
 }
 
-export const sectionIds = { features: "features", demo: "demo", packages: "packages", how: "how", faq: "faq", contact: "contact" };
+export const sectionIds = { features: "features", demo: "demo", packages: "packages", prewedding: "prewedding", how: "how", faq: "faq", contact: "contact" };
+
+/** Pre-wedding photos: a separate service from the invitations. Names stay in English. */
+export type PhotoPackId = "mini" | "story" | "album";
+export const photoPacks: { id: PhotoPackId; name: string; photos: number; price: number; popular?: boolean }[] = [
+  { id: "mini", name: "Mini", photos: 4, price: 79 },
+  { id: "story", name: "Story", photos: 8, price: 129, popular: true },
+  { id: "album", name: "Album", photos: 12, price: 179 },
+];
+/** Sample photos in public/images/prewedding, grouped into columns of the gallery wall (one portrait, or two landscapes). */
+export const preweddingSamples: { src: string; key: string }[][] = [
+  [{ src: "/images/prewedding/red-gown.webp", key: "redGown" }],
+  [
+    { src: "/images/prewedding/dance.webp", key: "dance" },
+    { src: "/images/prewedding/courtyard.webp", key: "courtyard" },
+  ],
+  [
+    { src: "/images/prewedding/sunset.webp", key: "sunset" },
+    { src: "/images/prewedding/lakeside.webp", key: "lakeside" },
+  ],
+  [{ src: "/images/prewedding/twin-towers.webp", key: "twinTowers" }],
+];
