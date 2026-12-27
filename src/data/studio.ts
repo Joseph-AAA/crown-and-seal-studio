@@ -155,7 +155,7 @@ export const packages: Package[] = [
         tradition: { en: "Lisu · with the drawn couple", my: "လီဆူ · စုံတွဲ ပုံဆွဲပါဝင်" },
         includes: classicIncludes,
         image: "/images/designs/classic-lisu-cover.jpg",
-        insideImage: "/images/designs/classic-lisu-inside.jpg",
+        insideImage: "/images/designs/classic-lisu-inside-blossom.jpg",
         demoUrl: "https://classic-lisu.crownandsealstudio.com",
         sample: true,
         colours: lisuColours,
