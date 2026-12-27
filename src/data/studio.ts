@@ -179,14 +179,14 @@ export const packages: Package[] = [
     price: 699,
     popular: true,
     referral: { discount: 40, reward: 50 },
-    /** The Signature sample: the Lisu design with the 3D-look scene, menu pages and 4 languages. */
+    /** The Signature sample: the Lisu design with opening doors, moving curtains, the couple's photo, menu pages and 4 languages. */
     designs: [
       {
         id: "lisu-woven-border-3d",
         name: "Lisu Woven Border",
-        tradition: { en: "Lisu · 3D-look scene", my: "လီဆူ · 3D ပုံစံ မြင်ကွင်း" },
-        image: "/images/designs/signature-lisu-cover.jpg",
-        insideImage: "/images/designs/signature-lisu-inside.jpg",
+        tradition: { en: "Lisu · opening doors and moving curtains", my: "လီဆူ · ပွင့်လာသော တံခါးနှင့် လှုပ်ရှားနေသော ခန်းဆီး" },
+        image: "/images/designs/signature-lisu-cover-doors.jpg",
+        insideImage: "/images/designs/signature-lisu-inside-curtains.jpg",
         demoUrl: "https://signature-lisu.crownandsealstudio.com",
         sample: true,
         colours: lisuColours,
