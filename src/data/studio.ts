@@ -186,7 +186,7 @@ export const packages: Package[] = [
         name: "Lisu Woven Border",
         tradition: { en: "Lisu · opening doors and moving curtains", my: "လီဆူ · ပွင့်လာသော တံခါးနှင့် လှုပ်ရှားနေသော ခန်းဆီး" },
         image: "/images/designs/signature-lisu-cover-doors.jpg",
-        insideImage: "/images/designs/signature-lisu-inside-curtains.jpg",
+        insideImage: "/images/designs/signature-lisu-inside-hero.jpg",
         demoUrl: "https://signature-lisu.crownandsealstudio.com",
         sample: true,
         colours: lisuColours,
