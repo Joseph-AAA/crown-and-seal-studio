@@ -86,6 +86,8 @@ export interface Content {
     alts: Record<string, string>;
     steps: Item[];
     packsTitle: string;
+    /** How long the photos take, under the packs title. */
+    delivery: string;
     photos: string;
     packs: Record<PhotoPackId, string[]>;
     allPacks: string;
@@ -331,6 +333,7 @@ const en: Content = {
       { title: "Receive your photos", text: "High-resolution photos, ready for your invitation, prints and social media." },
     ],
     packsTitle: "Choose a pack",
+    delivery: "Usually ready 1–2 days after we receive your original photos. When we have many orders it can take longer; we'll tell you when you order.",
     photos: "{n} photos",
     packs: {
       mini: ["A sweet set for your invitation"],
@@ -635,6 +638,7 @@ const my: Content = {
       { title: "ဓာတ်ပုံ လက်ခံပါ", text: "ဖိတ်စာ၊ ပုံနှိပ်ခြင်းနဲ့ ဆိုရှယ်မီဒီယာအတွက် အသင့်ဖြစ်တဲ့ ကြည်လင်ပြတ်သားသော ဓာတ်ပုံများ။" },
     ],
     packsTitle: "ပက်ကေ့ချ် ရွေးပါ",
+    delivery: "ကာယကံရှင်ရဲ့ မူရင်းဓာတ်ပုံတွေ ရပြီးနောက် ပုံမှန်အားဖြင့် 1–2 ရက်အတွင်း အဆင်သင့်ဖြစ်ပါတယ်။ အော်ဒါများတဲ့အချိန်မှာ ပိုကြာနိုင်လို့ မှာယူတဲ့အခါ ကြိုပြောပေးပါမယ်။",
     photos: "ဓာတ်ပုံ {n} ပုံ",
     packs: {
       mini: ["ဖိတ်စာအတွက် ချစ်စရာ ဓာတ်ပုံအစုလေး"],

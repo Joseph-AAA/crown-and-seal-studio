@@ -63,7 +63,8 @@ export function PreWedding({ c }: { c: Content }) {
       </ol>
 
       <h3 className="mt-16 text-center font-display text-[1.9rem] [[lang=my]_&]:text-[1.4rem]">{t.packsTitle}</h3>
-      <div className="mx-auto mt-8 grid max-w-5xl gap-5 md:grid-cols-3 md:items-center">
+      <p className="mx-auto mt-3 max-w-xl text-center text-[14.5px] leading-relaxed text-gold-pale">{t.delivery}</p>
+      <div className="mx-auto mt-9 grid max-w-5xl gap-5 md:grid-cols-3 md:items-center">
         {photoPacks.map((p) => {
           const price = `RM ${formatPrice(p.price)}`;
           const photos = fill(t.photos, { n: p.photos });
