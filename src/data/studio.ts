@@ -202,13 +202,13 @@ export const packages: Package[] = [
       {
         id: "lisu-woven-border-film",
         name: "Lisu Woven Border",
-        tradition: { en: "Lisu · opening doors and a moving couple", my: "လီဆူ · ပွင့်လာသော တံခါးနှင့် လှုပ်ရှားနေသော စုံတွဲ" },
+        tradition: { en: "Lisu · an evening of lights and a moving couple", my: "လီဆူ · ညမီးအလင်းရောင်နှင့် လှုပ်ရှားနေသော စုံတွဲ" },
         includes: {
-          en: "Your photo becomes a short silent film in the arch, with story and photo previews on the home page.",
-          my: "သင်တို့ဓာတ်ပုံကို အသံမပါသော ဗီဒီယိုတိုလေးအဖြစ် ဖန်တီးပေးပြီး ပင်မစာမျက်နှာတွင် ဇာတ်လမ်းနှင့် ဓာတ်ပုံ အကျဉ်း ပါဝင်ပါသည်။",
+          en: "Your photo becomes a short silent film in the arch, with story and photo previews on the home page. A couple dashboard can be added; ask us on WhatsApp.",
+          my: "သင်တို့ဓာတ်ပုံကို အသံမပါသော ဗီဒီယိုတိုလေးအဖြစ် ဖန်တီးပေးပြီး ပင်မစာမျက်နှာတွင် ဇာတ်လမ်းနှင့် ဓာတ်ပုံ အကျဉ်း ပါဝင်ပါသည်။ Dashboard ထည့်လိုပါက WhatsApp မှ မေးမြန်းနိုင်ပါသည်။",
         },
-        image: "/images/designs/signature-lisu-cover-doors.jpg",
-        insideImage: "/images/designs/premium-lisu-inside-film.jpg",
+        image: "/images/designs/premium-lisu-cover-night.jpg",
+        insideImage: "/images/designs/premium-lisu-inside-night.jpg",
         demoUrl: "https://premium-lisu.crownandsealstudio.com",
         sample: true,
         colours: lisuColours,
