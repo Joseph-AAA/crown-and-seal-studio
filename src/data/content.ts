@@ -193,9 +193,9 @@ interface Refer {
 
 const en: Content = {
   meta: {
-    title: "Crown & Seal Studio · Wedding invitation websites",
+    title: "Digital Wedding Invitations Malaysia · Crown & Seal Studio",
     description:
-      "Wedding invitation websites that open like a letter — envelope opening, your story, venue map and online RSVP, in Burmese, English, Chinese and Malay. From RM 229.",
+      "Wedding invitation websites from RM 229, made in Kuala Lumpur. Your story, venue map and online RSVP in one link, in Burmese, English, Chinese and Malay.",
   },
   switchTo: "မြန်မာ",
   nav: { features: "Features", demo: "Live demo", packages: "Packages", prewedding: "Pre-wedding", how: "How it works", faq: "FAQ" },
@@ -474,7 +474,7 @@ const en: Content = {
   },
   designs: {
     meta: {
-      title: "{package} designs · Crown & Seal Studio",
+      title: "{package} Wedding Invitation Designs · Crown & Seal Studio",
       description: "Wedding invitation designs in the {package} package (RM {price}). Open a live sample, try the colours, then choose yours on WhatsApp.",
     },
     backHome: "← Back to Crown & Seal Studio",
@@ -498,7 +498,7 @@ const en: Content = {
 
 const my: Content = {
   meta: {
-    title: "Crown & Seal Studio · မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက်",
+    title: "မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် · Crown & Seal Studio",
     description:
       "စာအိတ်ဖွင့်သလို ပွင့်လာမယ့် မင်္ဂလာဖိတ်စာ ဝက်ဘ်ဆိုက် — ချစ်ခြင်းဇာတ်လမ်း၊ ခန်းမမြေပုံနဲ့ အွန်လိုင်း RSVP ကို မြန်မာ၊ အင်္ဂလိပ်၊ တရုတ်နဲ့ မလေး ဘာသာဖြင့်။ RM 229 မှ စတင်ပါတယ်။",
   },
@@ -779,7 +779,7 @@ const my: Content = {
   },
   designs: {
     meta: {
-      title: "{package} ဒီဇိုင်းများ · Crown & Seal Studio",
+      title: "{package} မင်္ဂလာဖိတ်စာ ဒီဇိုင်းများ · Crown & Seal Studio",
       description: "{package} ပက်ကေ့ချ် (RM {price}) ရဲ့ မင်္ဂလာဖိတ်စာ ဒီဇိုင်းများ။ နမူနာကို ဖွင့်ကြည့်ပြီး အရောင်တွေ စမ်းကြည့်ပါ၊ ပြီးရင် WhatsApp မှာ ရွေးချယ်ပါ။",
     },
     backHome: "← Crown & Seal Studio သို့ ပြန်သွားရန်",
