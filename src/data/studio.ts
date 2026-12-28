@@ -198,8 +198,33 @@ export const packages: Package[] = [
     name: "Premium",
     price: 899,
     referral: { discount: 50, reward: 60 },
-    /** Nyi & Kelister's real invitation (shared with their permission): a finished design with the couple's photos and dashboard. */
-    designs: [{ id: "royal-envelope", name: "Royal Envelope", image: "/images/demo/phone-opening.jpg", demoUrl: demo.url }],
+    designs: [
+      {
+        id: "lisu-woven-border-film",
+        name: "Lisu Woven Border",
+        tradition: { en: "Lisu · opening doors and a moving couple", my: "လီဆူ · ပွင့်လာသော တံခါးနှင့် လှုပ်ရှားနေသော စုံတွဲ" },
+        includes: {
+          en: "Your photo becomes a short silent film in the arch, with story and photo previews on the home page.",
+          my: "သင်တို့ဓာတ်ပုံကို အသံမပါသော ဗီဒီယိုတိုလေးအဖြစ် ဖန်တီးပေးပြီး ပင်မစာမျက်နှာတွင် ဇာတ်လမ်းနှင့် ဓာတ်ပုံ အကျဉ်း ပါဝင်ပါသည်။",
+        },
+        image: "/images/designs/signature-lisu-cover-doors.jpg",
+        insideImage: "/images/designs/premium-lisu-inside-film.jpg",
+        demoUrl: "https://premium-lisu.crownandsealstudio.com",
+        sample: true,
+        colours: lisuColours,
+      },
+      /** Nyi & Kelister's real invitation (shared with their permission): a finished design with the couple's photos and dashboard. */
+      {
+        id: "royal-envelope",
+        name: "Royal Envelope",
+        includes: {
+          en: "With your own dashboard: see your guest list, add your photos, and change the theme and language yourselves.",
+          my: "ကိုယ်ပိုင် Dashboard ပါဝင်ပါသည် - ဧည့်သည်စာရင်းကြည့်ခြင်း၊ ဓာတ်ပုံတင်ခြင်း၊ အရောင်ပုံစံနှင့် ဘာသာစကား ပြောင်းခြင်းတို့ကို ကိုယ်တိုင် ပြုလုပ်နိုင်ပါသည်။",
+        },
+        image: "/images/demo/phone-opening.jpg",
+        demoUrl: demo.url,
+      },
+    ],
   },
   /** Made from scratch for one couple; shown as a wide card under the other four. */
   { id: "royal", name: "Royal", price: 1499, priceFrom: true, referral: { discount: 70, reward: 100 }, designs: [] },

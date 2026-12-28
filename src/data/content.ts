@@ -238,7 +238,7 @@ const en: Content = {
       { title: "Our Story", text: "How you met, told in a photo timeline" },
       { title: "Photo gallery", text: "Pre-wedding photos in albums" },
       { title: "Dress code", text: "Colour palette so guests match your day" },
-      { title: "Couple dashboard", text: "Guest list, photos and theme in your hands" },
+      { title: "Couple dashboard", text: "Guest list, photos and theme in your hands (Royal Envelope design)" },
     ],
   },
   demo: {
@@ -283,12 +283,12 @@ const en: Content = {
         includes: ["Everything in Classic", "Opening page & menu bar", "Our Story, Gallery & RSVP pages", "Dress code section", "Up to 4 languages", "3 rounds of changes", "Online for 12 months"],
       },
       premium: {
-        summary: "Our full design + your own dashboard",
-        includes: ["Everything in Signature", "Couple dashboard", "Upload & arrange your own photos", "Change theme & language yourselves", "Ready-made design with your photos & words", "Changes until the wedding day", "Online for 12 months"],
+        summary: "Our richest designs, with your own photos",
+        includes: ["Everything in Signature", "Lisu design: your photo comes alive, a moving couple in the arch", "Royal Envelope design: your own dashboard for guests, photos & theme", "Our Story & photo previews on the home page", "Changes until the wedding day", "Online for 12 months"],
       },
       royal: {
         summary: "Designed from scratch, just for the two of you",
-        includes: ["Everything in Premium", "Your own artwork, envelope & wax seal", "Your own layout & opening animation", "2 design ideas to choose from", "Up to 6 pages · up to 4 languages", "2 rounds of design changes", "Your own .com address for 1 year", "Online for 24 months"],
+        includes: ["Everything in Premium", "Couple dashboard & moving couple, if you'd like them", "Your own artwork, envelope & wax seal", "Your own layout & opening animation", "2 design ideas to choose from", "Up to 6 pages · up to 4 languages", "2 rounds of design changes", "Your own .com address for 1 year", "Online for 24 months"],
       },
     },
     royalBadge: "Made just for you",
@@ -543,7 +543,7 @@ const my: Content = {
       { title: "ချစ်ခြင်းဇာတ်လမ်း", text: "ဘယ်လို ဆုံတွေ့ခဲ့ကြလဲဆိုတာ ဓာတ်ပုံတွေနဲ့ ပြောပြ" },
       { title: "ဓာတ်ပုံပြခန်း", text: "Pre-wedding ဓာတ်ပုံတွေကို အယ်လ်ဘမ်လိုက်" },
       { title: "ဝတ်စားဆင်ယင်မှု", text: "ဧည့်သည်တွေ အရောင်ညှိဝတ်နိုင်ဖို့ အရောင်စုံ" },
-      { title: "Couple Dashboard", text: "ဧည့်သည်စာရင်း၊ ဓာတ်ပုံနဲ့ အရောင်ပုံစံကို ကိုယ်တိုင် စီမံ" },
+      { title: "Couple Dashboard", text: "ဧည့်သည်စာရင်း၊ ဓာတ်ပုံနဲ့ အရောင်ပုံစံကို ကိုယ်တိုင် စီမံ (Royal Envelope ဒီဇိုင်း)" },
     ],
   },
   demo: {
@@ -588,12 +588,12 @@ const my: Content = {
         includes: ["Classic ပါ အားလုံး", "အဖွင့်စာမျက်နှာနှင့် မီနူးဘား", "ချစ်ခြင်းဇာတ်လမ်း၊ ဓာတ်ပုံပြခန်းနှင့် RSVP စာမျက်နှာများ", "ဝတ်စားဆင်ယင်မှု အပိုင်း", "ဘာသာစကား 4 မျိုးအထိ", "ပြင်ဆင်ချက် 3 ကြိမ်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
       },
       premium: {
-        summary: "အသင့်ဒီဇိုင်း အပြည့်အစုံ + ကိုယ်ပိုင် Dashboard",
-        includes: ["Signature ပါ အားလုံး", "Couple Dashboard", "ကိုယ်ပိုင်ဓာတ်ပုံများ တင်ပြီး စီစဉ်နိုင်", "အရောင်ပုံစံနှင့် ဘာသာစကား ကိုယ်တိုင်ပြောင်းနိုင်", "သင့်ဓာတ်ပုံနှင့် စာသားများဖြင့် အသင့်ဒီဇိုင်း", "မင်္ဂလာနေ့အထိ ပြင်ဆင်နိုင်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
+        summary: "ကိုယ်ပိုင်ဓာတ်ပုံများဖြင့် အလှဆုံး ဒီဇိုင်းများ",
+        includes: ["Signature ပါ အားလုံး", "လီဆူ ဒီဇိုင်း - သင်တို့ဓာတ်ပုံကို လှုပ်ရှားသက်ဝင်အောင် ဖန်တီးပေးခြင်း", "Royal Envelope ဒီဇိုင်း - ဧည့်သည်စာရင်း၊ ဓာတ်ပုံနှင့် အရောင်ပုံစံအတွက် ကိုယ်ပိုင် Dashboard", "ပင်မစာမျက်နှာတွင် ချစ်ခြင်းဇာတ်လမ်းနှင့် ဓာတ်ပုံ အကျဉ်း", "မင်္ဂလာနေ့အထိ ပြင်ဆင်နိုင်", "အွန်လိုင်းပေါ်တွင် 12 လ"],
       },
       royal: {
         summary: "သင်တို့နှစ်ဦးအတွက်သာ အစကနေ ဒီဇိုင်းဆွဲပေးခြင်း",
-        includes: ["Premium ပါ အားလုံး", "ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်နှင့် တံဆိပ်", "ကိုယ်ပိုင် အပြင်အဆင်နှင့် အဖွင့် animation", "ရွေးချယ်ရန် ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး", "စာမျက်နှာ 6 ခုအထိ · ဘာသာစကား 4 မျိုးအထိ", "ဒီဇိုင်း ပြင်ဆင်ချက် 2 ကြိမ်", "ကိုယ်ပိုင် .com လိပ်စာ 1 နှစ်", "အွန်လိုင်းပေါ်တွင် 24 လ"],
+        includes: ["Premium ပါ အားလုံး", "Dashboard နှင့် လှုပ်ရှားနေသော စုံတွဲ (နှစ်သက်ပါက)", "ကိုယ်ပိုင် ပန်းချီ၊ စာအိတ်နှင့် တံဆိပ်", "ကိုယ်ပိုင် အပြင်အဆင်နှင့် အဖွင့် animation", "ရွေးချယ်ရန် ဒီဇိုင်း အိုင်ဒီယာ 2 မျိုး", "စာမျက်နှာ 6 ခုအထိ · ဘာသာစကား 4 မျိုးအထိ", "ဒီဇိုင်း ပြင်ဆင်ချက် 2 ကြိမ်", "ကိုယ်ပိုင် .com လိပ်စာ 1 နှစ်", "အွန်လိုင်းပေါ်တွင် 24 လ"],
       },
     },
     royalBadge: "သင့်အတွက်သာ ဖန်တီးထားသည်",
